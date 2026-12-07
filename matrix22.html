@@ -1,0 +1,434 @@
+07.12.2026   17:32
+
+Матрица 22 моя система алхимии
+
+<!DOCTYPE html>
+<html lang="ru">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Королева Алхимии | Знакиведение: Энергии Даты</title>
+<style>
+  :root {
+    --bg: #0b1917;
+    --card: #122623;
+    --gold: #d4af37;
+    --gold-light: #f3e5ab;
+    --text: #e8eceb;
+    --muted: #9eb3af;
+    --border: rgba(212, 175, 55, 0.25);
+  }
+  * { box-sizing: border-box; margin: 0; padding: 0; }
+  body {
+    font-family: -apple-system, BlinkMacSystemFont, 'Segoe UI', Roboto, sans-serif;
+    background: radial-gradient(circle at top, #16332f 0%, var(--bg) 75%);
+    color: var(--text);
+    padding: 16px;
+    line-height: 1.55;
+  }
+  .container { max-width: 680px; margin: 0 auto; }
+  header {
+    text-align: center;
+    padding: 18px 10px 20px;
+    border-bottom: 1px solid var(--border);
+    margin-bottom: 16px;
+  }
+  .brand { color: var(--gold); font-size: 13px; letter-spacing: 2px; text-transform: uppercase; text-decoration: none; }
+  h1 { font-size: 23px; color: var(--gold-light); margin: 8px 0; font-weight: 600; }
+  .subtitle { font-size: 14px; color: var(--muted); }
+  .nav-tabs {
+    display: flex;
+    gap: 6px;
+    margin-bottom: 18px;
+  }
+  .nav-tab {
+    flex: 1;
+    text-align: center;
+    padding: 10px 6px;
+    border-radius: 12px;
+    background: var(--card);
+    border: 1px solid var(--border);
+    color: var(--muted);
+    text-decoration: none;
+    font-size: 12px;
+    font-weight: 600;
+  }
+  .nav-tab.active {
+    background: linear-gradient(135deg, #d4af37, #b58d22);
+    color: #0b1917;
+    font-weight: 700;
+    border-color: var(--gold);
+  }
+  .controls {
+    background: var(--card);
+    border: 1px solid var(--border);
+    border-radius: 16px;
+    padding: 18px;
+    margin-bottom: 20px;
+    box-shadow: 0 8px 24px rgba(0,0,0,0.35);
+  }
+  .field { margin-bottom: 14px; }
+  label { display: block; font-size: 13px; color: var(--gold-light); margin-bottom: 6px; }
+  input {
+    width: 100%;
+    padding: 12px;
+    border-radius: 10px;
+    border: 1px solid var(--border);
+    background: #0d1f1c;
+    color: var(--text);
+    font-size: 16px;
+  }
+  .hint { display: block; font-size: 12px; color: var(--muted); margin-top: 6px; }
+  button {
+    width: 100%;
+    padding: 14px;
+    border: none;
+    border-radius: 12px;
+    background: linear-gradient(135deg, #d4af37, #b58d22);
+    color: #0b1917;
+    font-weight: 700;
+    font-size: 16px;
+    cursor: pointer;
+    margin-top: 6px;
+  }
+  .card {
+    background: var(--card);
+    border: 1px solid var(--border);
+    border-radius: 16px;
+    padding: 18px;
+    margin-bottom: 16px;
+  }
+  .card h2 {
+    font-size: 17px;
+    color: var(--gold);
+    margin-bottom: 12px;
+    border-bottom: 1px solid rgba(212,175,55,0.15);
+    padding-bottom: 8px;
+  }
+  .pill {
+    display: inline-block;
+    background: rgba(212,175,55,0.14);
+    border: 1px solid var(--border);
+    color: var(--gold-light);
+    padding: 3px 10px;
+    border-radius: 20px;
+    font-size: 12px;
+    font-weight: 600;
+    margin-bottom: 6px;
+  }
+  .node {
+    background: rgba(11, 25, 23, 0.55);
+    border-left: 3px solid var(--gold);
+    padding: 12px;
+    border-radius: 10px;
+    margin-bottom: 10px;
+    font-size: 14px;
+  }
+  .node strong { color: var(--gold-light); }
+  footer {
+    text-align: center;
+    font-size: 12px;
+    color: var(--muted);
+    margin-top: 24px;
+    padding-bottom: 20px;
+  }
+</style>
+</head>
+<body>
+<div class="container">
+  <header>
+    <a href="https://t.me" target="_blank" class="brand">Королева Алхимии • Группа «Алхимия осознанности» ↗</a>
+    <h1>Знакиведение: Энергии Вашей Даты</h1>
+    <div class="subtitle">Узнайте главные энергии вашего характера, дары рода и ключевой вектор реализации</div>
+  </header>
+
+  <nav class="nav-tabs">
+    <a href="index.html" class="nav-tab">✨ Личность</a>
+    <a href="prostranstvo.html" class="nav-tab">🧭 Пространство</a>
+    <a href="matrix22.html" class="nav-tab active">🔮 Энергии даты</a>
+  </nav>
+
+  <div class="controls">
+    <div class="field">
+      <label>Выберите дату рождения (или любую дату для теста)</label>
+      <input type="date" id="birthDate" value="1990-05-15">
+      <span class="hint">🔒 100% анонимно без ФИО — расчёт выполняется локально только в вашем телефоне</span>
+    </div>
+    <button onclick="calcMatrix22()">Раскрыть мои энергии</button>
+  </div>
+
+  <div id="resultArea" style="display:none;">
+    <div class="card">
+      <h2>1. Четыре базовые энергии вашего кода</h2>
+      <div id="basePillars"></div>
+    </div>
+
+    <div class="card">
+      <h2>2. Главные опоры характера, рода и пути</h2>
+      <div id="keyNodes"></div>
+    </div>
+
+    <div class="card" style="text-align: center; border: 1px dashed var(--gold); background: rgba(212,175,55,0.06);">
+      <h2 style="border: none; margin-bottom: 8px;">Хотите глубокий индивидуальный разбор всех 17 узлов?</h2>
+      <p style="font-size: 13px; color: var(--muted); margin-bottom: 14px;">
+        В полной личной карте раскрываются повторы («Особая печать»), родовые сценарии по линиям отца и матери, слепое пятно и баланс масштаба.
+      </p>
+      <a href="https://t.me" target="_blank" style="display: block; width: 100%; padding: 13px; border-radius: 12px; background: linear-gradient(135deg, #d4af37, #b58d22); color: #0b1917; text-decoration: none; font-weight: 700; font-size: 15px;">
+        ✍️ Записаться на полный разбор (@koroleva_alhimii)
+      </a>
+    </div>
+
+    <div class="card" style="text-align: center; border-color: var(--gold);">
+      <h2 style="border: none; margin-bottom: 6px;">Сохраните открытия и поддержите проект</h2>
+      <p style="font-size: 13px; color: var(--muted); margin-bottom: 14px;">
+        Поделитесь инсайтами с близкими, напишите свой отклик автору или оставьте донат за ценность расчёта
+      </p>
+      <button onclick="shareMatrix()" style="margin-bottom: 10px;">
+        ✨ Поделиться открытиями
+      </button>
+      <a href="https://t.me" target="_blank" style="display: block; width: 100%; margin-bottom: 10px; padding: 13px; border-radius: 12px; background: rgba(212,175,55,0.14); border: 1px solid var(--gold); color: var(--gold-light); text-decoration: none; font-weight: 600; font-size: 15px;">
+        💬 Написать отзыв автору
+      </a>
+      <button onclick="copyDonate()" style="background: transparent; border: 1px solid var(--border); color: var(--muted); font-weight: 600; font-size: 14px;">
+        💛 Поблагодарить автора • Донат (СБП • Озон Банк)
+      </button>
+      <div id="donateBox" style="display: none; margin-top: 12px; padding: 12px; border-radius: 10px; background: rgba(212,175,55,0.1); border: 1px solid var(--border); font-size: 13px; color: var(--gold-light);">
+        Номер для перевода по СБП (<strong>Озон Банк</strong>) скопирован:<br>
+        <span style="font-size: 16px; font-weight: 700; color: var(--gold);">+79773159607</span><br>
+        <span style="color: var(--muted); font-size: 12px;">Благодарю за энергообмен и тепло! 💛</span>
+      </div>
+      <div id="shareNotice" style="font-size: 12px; color: var(--gold); margin-top: 8px; display: none;"></div>
+    </div>
+  </div>
+
+  <footer>
+    Авторская система «Королева Алхимии» • Знакиведение<br>
+    <span style="font-size: 11px; opacity: 0.78; display: block; margin-top: 6px;">
+      Информационно-познавательный и развлекательный сервис. Расчёт носит символический авторский характер, не связан с государственными реестрами и эмитентами документов. Данные вводятся 100% анонимно без ФИО, обрабатываются локально в вашем браузере, никуда не передаются и не сохраняются.
+    </span>
+  </footer>
+</div>
+
+<script>
+const ARCANA_22 = {
+  1: { title: "Энергия природной лёгкости", gift: "Вы умеете начинать новое без тяжести и надрыва, легко ловите свежие идеи и притягиваете в жизнь перемены словно по щелчку.", shadow: "Иногда хочется бросить начатое на полпути или сложно удержать фокус на рутине." },
+  2: { title: "Энергия тонкой двойственности", gift: "Вы чувствуете людей насквозь, умеете видеть любую ситуацию с двух сторон, договариваться и соединять несоединимое.", shadow: "Бывает трудно сделать окончательный выбор — вы долго взвешиваете «за» и «против»." },
+  3: { title: "Энергия яркости и проявленности", gift: "Вам важно светить, проявляться и быть заметной: когда вы занимаетесь любимым делом, вокруг вас буквально становится теплее.", shadow: "Когда вы прячете свои таланты в тень или подстраиваетесь под чужие ожидания, быстро уходит энергия." },
+  4: { title: "Энергия внутренних принципов", gift: "У вас есть прочный внутренний кодекс чести, чувство меры и умение сохранять спокойное достоинство в любой буре.", shadow: "Излишняя принципиальность иногда мешает проявить гибкость и принять помощь со стороны." },
+  5: { title: "Энергия тихой внутренней силы", gift: "Ваша сила не в давлении, а в спокойной уверенности: рядом с вами люди успокаиваются и начинают верить в себя.", shadow: "Привычка держать эмоции под замком и тянуть сложные задачи в одиночку." },
+  6: { title: "Энергия притяжения благ", gift: "У вас природный магнит на удачу, нужных людей и подарки судьбы — жизнь любит баловать вас, когда вы действуете с интересом.", shadow: "Страх потерять стабильность или ожидание, что всё сложится само без ваших шагов." },
+  7: { title: "Энергия глубины и теневой силы", gift: "Вы видите скрытую суть вещей, не боитесь сложных тем, умеете управлять большими ресурсами и превращать кризисы в рост.", shadow: "Склонность к гиперконтролю, внутреннему напряжению и проверке близких на прочность." },
+  8: { title: "Энергия живой полноты жизни", gift: "Вы умеете наполнять жизнью всё, к чему прикасаетесь, мыслить широко и создавать проекты, которые приносят пользу миру.", shadow: "Когда вы загоняете себя в жёсткие рамки, возникает ощущение, что жизнь проходит мимо." },
+  9: { title: "Энергия зрелой ответственности", gift: "На вас всегда можно положиться: вы умеете держать слово, брать ответственность за результат и быть опорой для близких.", shadow: "Привычка взваливать на свои плечи чужие проблемы и забывать о собственном отдыхе." },
+  10: { title: "Энергия природного авторитета", gift: "Люди интуитивно считывают в вас лидера и наставника, прислушиваются к вашему мнению и доверяют вашему опыту.", shadow: "Желание контролировать каждый процесс и трудность с тем, чтобы делегировать дела." },
+  11: { title: "Энергия внимания к малому", gift: "Вы умеете замечать тончайшие детали, из которых складывается большой шедевр, и двигаться к цели бережными, точными шагами.", shadow: "Привычка обесценивать свои небольшие победы и тревожиться из-за мелочей." },
+  12: { title: "Энергия спокойного успеха", gift: "Ваш лучший результат приходит не через гонку, а из состояния внутреннего покоя, вдохновения и веры в свою звезду.", shadow: "Сомнения в своих талантах и привычка откладывать свой звёздный час на потом." },
+  13: { title: "Энергия чуда и нестандартного взгляда", gift: "Вы мыслите за рамками шаблонов, умеете верить в чудо и находить гениальные выходы там, где другие видят тупик.", shadow: "Уход в мечты без конкретных действий или резкие перепады настроения." },
+  14: { title: "Энергия помощи и поддержки", gift: "У вас большое, чуткое сердце: вы умеете вовремя подставить плечо, исцелить словом и увидеть в человеке его лучшее.", shadow: "Склонность спасать других в ущерб собственным силам, времени и желаниям." },
+  15: { title: "Энергия глубинной памяти о себе", gift: "У вас развита природная интуиция и внутренняя мудрость — вы словно заранее знаете правильный ответ, если прислушаетесь к себе.", shadow: "Закрытость, недоверие к логике и привычка держать свои настоящие чувства в тайне." },
+  16: { title: "Энергия чувства времени", gift: "Вы тонко чувствуете ритм событий, умеете вовремя сделать паузу или точный рывок и извлекать мудрость из любого опыта.", shadow: "Тревога «не успеть» или застревание в воспоминаниях о прошлом." },
+  17: { title: "Энергия внутренней свободы", gift: "Для вас жизненно важен воздух и простор: вы расцветаете там, где можете сами выбирать путь, темп и формат жизни.", shadow: "Резкое сопротивление любым правилам и желание всё бросить при малейшем давлении." },
+  18: { title: "Энергия судьбоносного выбора", gift: "Вы умеете чувствовать поворотные точки жизни и принимать решения, которые выводят вас на совершенно новый уровень.", shadow: "Долгие сомнения перед важным шагом и страх ошибиться." },
+  19: { title: "Энергия безусловной любви", gift: "В вас заложен редкий дар любить открыто, щедро и тепло — ваше сердце умеет объединять людей и исцелять пространство вокруг.", shadow: "Обида, когда окружающие не отвечают такой же глубиной и отдачей." },
+  20: { title: "Энергия материального фундамента", gift: "Вы умеете переводить идеи в твёрдый материальный результат, ценить свой труд и строить надёжную финансовую опору.", shadow: "Зацикленность на выгоде или страх потерять привычный уровень комфорта." },
+  21: { title: "Энергия обновления и чистого листа", gift: "Вы обладаете смелостью вовремя закрывать старые главы, отпускать отжившее и возрождаться в новом качестве.", shadow: "Страх перед неизвестностью и периоды внутреннего опустошения перед новым стартом." },
+  22: { title: "Энергия осознанного мастерства", gift: "Вы способны осознанно управлять своей реальностью, соединять интуицию с точным действием и создавать свою жизнь по собственным правилам.", shadow: "Отказ брать штурвал в свои руки или желание всё просчитать головой, отключив сердце." }
+};
+
+  
+  
+ 
+    
+  }
+  
+
+}
+function calcMatrix22() {
+  const raw = document.getElementById('birthDate').value;
+  if (!raw) return;
+  const parts = raw.split('-');
+  const yearStr = parts[0];
+  const month = Number(parts[1]);
+  const day = Number(parts[2]);
+
+  const cDay = to22(day);
+  const cMonth = to22(month);
+  const cEpoch = to22(Number(yearStr.slice(0, 2)));
+  const cYear = to22(Number(yearStr[2]) + Number(yearStr[3]));
+
+  const nChild = to22(cDay + cMonth);
+  const nFather = to22(cDay + cYear);
+  const nMother = to22(cMonth + cYear);
+  const nSoulRes = to22(cDay + cMonth + cEpoch);
+  const nPath = to22(nChild + nFather + nMother);
+
+  const arcDay = ARCANA_22[cDay];
+  const arcMonth = ARCANA_22[cMonth];
+  const arcEpoch = ARCANA_22[cEpoch];
+  const arcYear = ARCANA_22[cYear];
+
+  const isSameDayMonth = (cDay === cMonth);
+
+  document.getElementById('basePillars').innerHTML = `
+    <div class="node">
+      <span class="pill">${arcDay.title}</span><br>
+      <strong>1. Ваша Суть и теневой фильтр (Игра в одни ворота):</strong><br>
+      Это ваша базовая основа, но по привычке она часто включается в режиме «игры в одни ворота»: для других вы проявляете её щедро, а <b>себе ставите минус</b>.<br>
+      <span style="color:#4ade80;">Как проявляется в плюсе:</span> ${arcDay.gift}<br>
+      <span style="color:#fbbf24;">Закон притяжения и люди-активаторы:</span> ${arcDay.shadow} Пока эта грань не принята в себе, в жизнь приходят люди-активаторы, которые ярко зеркалят её вам, пока вы не разрешите себе владеть этой силой.
+    </div>
+
+    <div class="node">
+      <span class="pill">${arcMonth.title}${isSameDayMonth ? ' • Двойной резонанс!' : ''}</span><br>
+      <strong>2. Ваш Вектор развития (Урок игры в двойные ворота):</strong><br>
+      ${isSameDayMonth
+        ? `Эта энергия звучит у вас дважды — усиливая и вашу суть, и жизненную задачу. Главный фокус здесь — перестать отдавать её только наружу и разворачивать в обе стороны.`
+        : `Через эту энергию вы учитесь <b>игре в двойные ворота</b>: со стороны часто кажется, что у других это получается само собой, а для себя включить её сложнее, чем для близких.`}<br>
+      <span style="color:#4ade80;">Ваш ключ баланса:</span> ${isSameDayMonth ? 'Разрешить себе принимать ровно столько же поддержки, лёгкости и права на силу, сколько вы даёте миру.' : arcMonth.gift}<br>
+      <span style="color:var(--muted);">Точка роста:</span> Научиться включать эту энергию не только для других, но и для самой себя.
+    </div>
+
+    <div class="node">
+      <span class="pill">${arcEpoch.title}</span><br>
+      <strong>3. Эхо времени (Фоновая поддержка поколения):</strong><br>
+      Невидимый ресурс вашей эпохи, который включается в моменты больших перемен: ${arcEpoch.gift}
+    </div>
+
+    <div class="node">
+      <span class="pill">${arcYear.title}</span><br>
+      <strong>4. Энергия старта и лёгкого запуска:</strong><br>
+      Точка опоры, с которой проще всего начинать новые дела и выходить из застоя: ${arcYear.gift}
+    </div>
+  `;
+
+  const nodes = [
+    { title: "Внутренний ребёнок и личная сила", code: nChild, hint: "Как соединяются ваша суть и миссия" },
+    { title: "Опора по линии Отца", code: nFather, hint: "Как проявляются уверенность, границы и движение в социуме" },
+    { title: "Мягкая сила по линии Матери", code: nMother, hint: "Как раскрываются принятие, забота и душевное тепло" },
+    { title: "Главный источник восстановления", code: nSoulRes, hint: "Где вы черпаете вдохновение и силы, когда устали" },
+    { title: "Вектор большого пути", code: nPath, hint: "Куда ведёт ваша главная дорога самореализации" }
+  ];
+
+  const usedInNodes = new Set();
+  document.getElementById('keyNodes').innerHTML = nodes.map(nd => {
+    const arc = ARCANA_22[nd.code];
+    const repeated = usedInNodes.has(nd.code);
+    usedInNodes.add(nd.code);
+    return `
+      <div class="node">
+        <span class="pill">${arc.title}${repeated ? ' • Повторный акцент' : ''}</span><br>
+        <strong>${nd.title}</strong> <span style="font-size:12px; color:var(--muted);">(${nd.hint})</span>:<br>
+        ${repeated
+          ? `Эта энергия повторно подсвечивается в вашей карте как ключевой рычаг — через неё быстрее всего выравнивается баланс в этой сфере.`
+          : arc.gift}
+      </div>
+    `;
+  }).join('');
+
+  document.getElementById('resultArea').style.display = 'block';
+  document.getElementById('resultArea').scrollIntoView({ behavior: 'smooth' });
+}
+
+ {
+  const raw = document.getElementById('birthDate').value;
+  if (!raw) return;
+  const parts = raw.split('-');
+  const yearStr = parts[0];
+  const month = Number(parts[1]);
+  const day = Number(parts[2]);
+
+  const cDay = to22(day);
+  const cMonth = to22(month);
+  const cEpoch = to22(Number(yearStr.slice(0, 2)));
+  const cYear = to22(Number(yearStr[2]) + Number(yearStr[3]));
+
+  const nChild = to22(cDay + cMonth);
+  const nFather = to22(cDay + cYear);
+  const nMother = to22(cMonth + cYear);
+  const nSoulRes = to22(cDay + cMonth + cEpoch);
+  const nPath = to22(nChild + nFather + nMother);
+
+  const pillars = [
+    { title: "Ваша природная суть", code: cDay, desc: "То, что заложено в вас с первого вздоха и проявляется естественнее всего." },
+    { title: "Ваш главный вектор реализации", code: cMonth, desc: "Через какие качества раскрываются ваши таланты и призвание." },
+    { title: "Фоновая поддержка времени", code: cEpoch, desc: "Скрытый ресурс вашего поколения, который помогает в важных переменах." },
+    { title: "Энергия лёгкого старта", code: cYear, desc: "Точка опоры, с которой проще всего начинать новые дела и проекты." }
+  ];
+
+  document.getElementById('basePillars').innerHTML = pillars.map(p => {
+    const arc = ARCANA_22[p.code];
+    return `
+      <div class="node">
+        <span class="pill">${arc.title}</span><br>
+        <strong>${p.title}:</strong> ${p.desc}<br>
+        <span style="color:#4ade80;">Ваша суперсила:</span> ${arc.gift}<br>
+        <span style="color:var(--muted);">На что обратить внимание:</span> ${arc.shadow}
+      </div>
+    `;
+  }).join('');
+
+  const nodes = [
+    { title: "Внутренний ребёнок и личная сила", code: nChild, hint: "Как соединяются ваш характер и таланты" },
+    { title: "Опора по линии Отца", code: nFather, hint: "Как проявляются уверенность, границы и движение в социуме" },
+    { title: "Мягкая сила по линии Матери", code: nMother, hint: "Как раскрываются принятие, забота и душевное тепло" },
+    { title: "Главный источник восстановления", code: nSoulRes, hint: "Где вы черпаете вдохновение и силы, когда устали" },
+    { title: "Вектор большого пути", code: nPath, hint: "Куда ведёт ваша главная дорога самореализации" }
+  ];
+
+  document.getElementById('keyNodes').innerHTML = nodes.map(nd => {
+    const arc = ARCANA_22[nd.code];
+    return `
+      <div class="node">
+        <span class="pill">${arc.title}</span><br>
+        <strong>${nd.title}</strong> <span style="font-size:12px; color:var(--muted);">(${nd.hint})</span>:<br>
+        ${arc.gift}
+      </div>
+    `;
+  }).join('');
+
+  document.getElementById('resultArea').style.display = 'block';
+  document.getElementById('resultArea').scrollIntoView({ behavior: 'smooth' });
+}
+
+function shareMatrix() {
+  const raw = document.getElementById('birthDate').value;
+  if (!raw) return;
+  const parts = raw.split('-');
+  const cDay = to22(Number(parts[2]));
+  const cMonth = to22(Number(parts[1]));
+  const arcDay = ARCANA_22[cDay];
+  const arcMonth = ARCANA_22[cMonth];
+
+  const shareText =
+`🔮 Мои открытия в системе «Королева Алхимии»:
+
+✨ Моя природная суть — ${arcDay.title}:
+${arcDay.gift}
+
+🧭 Мой вектор реализации — ${arcMonth.title}:
+${arcMonth.gift}
+
+Проверь свои энергии даты: https://github.io
+🌿 Группа «Алхимия осознанности»: https://t.me`;
+
+  if (navigator.share) {
+    navigator.share({ title: 'Знакиведение — Королева Алхимии', text: shareText }).catch(() => {});
+  } else if (navigator.clipboard) {
+    navigator.clipboard.writeText(shareText).then(() => {
+      const notice = document.getElementById('shareNotice');
+      notice.textContent = 'Текст ваших открытий скопирован — вставьте его в Telegram или WhatsApp!';
+      notice.style.display = 'block';
+      setTimeout(() => { notice.style.display = 'none'; }, 4000);
+    });
+  }
+}
+
+function copyDonate() {
+  if (navigator.clipboard) {
+    navigator.clipboard.writeText("+79773159607").catch(() => {});
+  }
+  document.getElementById('donateBox').style.display = 'block';
+}
+</script>
+</body>
+</html>
