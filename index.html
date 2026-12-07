@@ -1,7 +1,3 @@
-05.12.2026   04:52
-
-Для простых людей
-
 <!DOCTYPE html>
 <html lang="ru">
 <head>
@@ -37,24 +33,45 @@ header p{color:var(--mut);font-size:.9rem;margin-top:6px}
 <h1>Рождение Личности</h1>
 <p>Авторская система: <strong>Королева алхимии</strong> — экспресс-диагностика вашего входа в социум</p>
 </header>
+  <div style="display: flex; gap: 8px; max-width: 680px; margin: 14px auto 18px;">
+    <a href="index.html" style="flex: 1; text-align: center; padding: 11px 8px; border-radius: 12px; background: linear-gradient(135deg, #d4af37, #b58d22); color: #0b1917; text-decoration: none; font-size: 13px; font-weight: 700;">
+      ✨ Рождение личности
+    </a>
+    <a href="prostranstvo.html" style="flex: 1; text-align: center; padding: 11px 8px; border-radius: 12px; background: #131a2a; border: 1px solid rgba(212,175,55,0.35); color: #f3e5ab; text-decoration: none; font-size: 13px; font-weight: 600;">
+      🧭 Карта пространства
+    </a>
+  </div>
 
 <div class="box">
 <div class="fg">
 <label>Дата рождения</label>
-<input type="date" id="b1">
-</div>
-<div class="fg">
-<label>Дата выдачи свидетельства о рождении</label>
-<input type="date" id="r1">
-<span class="hint">Точка официального рождения личности в обществе</span>
-</div>
-<div class="fg">
-<label>Номер актовой записи</label>
-<input type="text" id="n1" maxlength="5" placeholder="Например: 2653">
-<span class="hint">Указан в свидетельстве о рождении (от 1 до 5 цифр)</span>
-</div>
-<button class="btn" onclick="runDemo()">Узнать свой социальный портрет</button>
-</div>
+        <input type="date" id="b1">
+    </div>
+    <div class="fg">
+    <label>Дата выдачи свидетельства о рождении</label>
+    <input type="date" id="r1">
+    <span class="hint">Точка официального рождения в социуме</span>
+  </div>
+  <div class="fg">
+    <label>Число социальной регистрации (актовая запись или любое число)</label>
+    <input type="text" id="n1" maxlength="5" placeholder="Например: 412">
+    <span class="hint">Впишите число актовой записи (от 1 до 5 цифр) или любое любимое число. Вводится 100% анонимно без ФИО — расчёт идёт только в вашем телефоне.</span>
+  </div>
+
+  
+    
+
+
+
+
+
+
+
+      <button class="btn" onclick="runDemo()">Узнать свой социальный портрет</button>
+</div>  <div style="max-width: 680px; margin: 18px auto 8px; text-align: center; font-size: 11px; color: #9eb3af; opacity: 0.85; padding: 0 12px; line-height: 1.45;">
+    100% анонимно: расчёт выполняется локально в вашем браузере без привязки к личности. Введённые данные никуда не передаются, не сохраняются и не являются персональными данными.
+  </div>
+
 
 <div id="resArea"></div>
 
