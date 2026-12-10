@@ -1,0 +1,939 @@
+<!DOCTYPE html>
+<html lang="ru"><head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Королева Алхимии | Семена Пространства</title>
+<style>
+  :root {
+    --bg: #faf2f8;
+    --card: rgba(255, 255, 255, 0.93);
+    --text: #361d38;
+    --muted: #734c75;
+    --accent: #9b4dca;
+    --accent-soft: #f2dff7;
+    --border: #e0c1e8;
+  }
+  * { box-sizing: border-box; margin: 0; padding: 0; }
+  body {
+    font-family: -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, sans-serif;
+    background-color: var(--bg);
+    background-attachment: fixed;
+    background-size: cover;
+    background-position: center;
+    color: var(--text);
+    line-height: 1.6;
+    padding: 18px 14px 60px;
+    min-height: 100vh;
+  }
+  .container { max-width: 760px; margin: 0 auto; position: relative; z-index: 2; }
+  header { text-align: center; margin-bottom: 18px; }
+  .top-tag { font-size: 0.78rem; font-weight: 700; letter-spacing: 1px; text-transform: uppercase; color: var(--accent); }
+  .brand-title { font-size: 1.75rem; font-weight: 800; color: var(--text); margin: 4px 0; }
+  .brand-sub { font-size: 0.92rem; color: var(--muted); }
+  .conductor-line { font-size: 0.9rem; font-weight: 600; color: var(--accent); margin-top: 8px; }
+  .tariff-pill {
+    display: inline-block; margin-top: 10px; padding: 5px 14px; border-radius: 20px;
+    font-size: 0.82rem; font-weight: 600; background: var(--accent-soft); color: var(--accent);
+    border: 1px solid var(--border);
+  }
+  .card {
+    background: var(--card); border: 1.5px solid var(--border);
+    border-radius: 18px; padding: 20px; margin-bottom: 16px;
+    box-shadow: 0 8px 24px rgba(0, 0, 0, 0.06);
+  }
+  .step-title { font-size: 1.06rem; font-weight: 800; color: var(--text); margin-bottom: 10px; }
+  .card-lead { text-align: center; font-size: 0.9rem; color: var(--muted); margin-bottom: 12px; }
+  .season-grid { display: grid; grid-template-columns: 1fr 1fr; gap: 8px; }
+  .season-btn {
+    border: 1.5px solid var(--border); background: #ffffff; color: var(--text);
+    padding: 9px 10px; border-radius: 12px; font-size: 0.88rem; font-weight: 600; cursor: pointer;
+  }
+  .season-btn.full { grid-column: 1 / -1; }
+  .season-btn.active { background: var(--accent); color: #ffffff; border-color: var(--accent); }
+  .field-group { margin-bottom: 14px; }
+  label { display: block; font-size: 0.88rem; font-weight: 600; margin-bottom: 5px; color: var(--text); }
+  input, select, textarea {
+    width: 100%; padding: 11px 13px; border: 1.5px solid var(--border);
+    border-radius: 12px; font-size: 0.95rem; background: #ffffff; color: var(--text);
+    font-family: inherit;
+  }
+  .btn-main {
+    width: 100%; padding: 15px; margin-top: 8px; border: none; border-radius: 14px;
+    background: var(--accent); color: #ffffff; font-size: 1rem; font-weight: 700; cursor: pointer;
+  }
+  .btn-outline {
+    width: 100%; padding: 13px; margin-bottom: 14px; border: 1.5px solid var(--accent);
+    border-radius: 14px; background: #ffffff; color: var(--accent);
+    font-size: 0.95rem; font-weight: 700; cursor: pointer;
+  }
+  .spec-avatar {
+    width: 98px; height: 98px; border-radius: 50%; object-fit: cover;
+    border: 3px solid var(--accent); margin: 0 auto 12px; display: block;
+    background: var(--accent-soft);
+  }
+  .bg-grid { display: grid; grid-template-columns: repeat(4, 1fr); gap: 8px; margin-top: 8px; }
+  .bg-btn {
+    height: 54px; border-radius: 12px; border: 2px solid var(--border); cursor: pointer;
+    font-size: 0.7rem; font-weight: 700; color: #2b192e; padding: 4px;
+    display: flex; align-items: flex-end; justify-content: center; text-align: center; line-height: 1.1;
+  }
+  .bg-btn.selected { border-color: var(--accent); box-shadow: 0 0 0 2.5px var(--accent); }
+  footer { text-align: center; font-size: 0.8rem; color: var(--muted); margin-top: 20px; }
+  @media print {
+    #seasonCard, #inputCard, #masterSection, #luxDecoLayer, .no-print { display: none !important; }
+    body { background: #ffffff !important; background-image: none !important; color: #111111 !important; padding: 0; }
+    .card { box-shadow: none; border: 1px solid #cccccc; break-inside: avoid; }
+  }
+</style>
+
+<style id="luxDecoAnim">@keyframes luxFall{0%{transform:translateY(-8vh) rotate(0deg);opacity:0;}15%{opacity:0.78;}85%{opacity:0.78;}100%{transform:translateY(105vh) rotate(360deg);opacity:0;}}</style></head><body style="background-image: none;">
+<div class="container">
+  <header>
+    <div class="top-tag">Авторская система «Королева Алхимии» • Семена Пространства</div>
+    <div class="brand-title">Среда Обитания и Сила Рода</div>
+    <div class="brand-sub">Узнайте архетип вашей почвы рода, водную стихию рождения и воздушный поток места жизни</div>
+    <div class="conductor-line" id="headerConductor">Проводник: Люкс проба • Родолог и проводник</div>
+    <div class="tariff-pill" id="headerTariffPill" style="display: inline-block;">Тариф «Люкс Проба» • Осталось расчётов: 5 из 5</div>
+  </header>
+
+  <section class="card" id="seasonCard">
+    <div class="card-lead">🎨 Выберите атмосферу и цветовую гамму под своё настроение:</div>
+    <div class="season-grid" id="seasonBar">
+      <button type="button" class="season-btn" data-season="spring">🌱 Весна</button>
+      <button type="button" class="season-btn" data-season="winter">❄ Зима</button>
+      <button type="button" class="season-btn" data-season="summer">☀ Лето</button>
+      <button type="button" class="season-btn" data-season="autumn">🍂 Осень</button>
+      <button type="button" class="season-btn full active" data-season="holidays">✨ Сезон праздников</button>
+    </div>
+  </section>
+
+  <section class="card" id="inputCard">
+    <div class="card-lead">Выберите из списка или впишите название любого города, области, республики или страны (если редкое село — укажите область или район):</div>
+    <datalist id="citiesList"><option value="Москва"></option><option value="Московская область"></option><option value="Подмосковье"></option><option value="Санкт-Петербург"></option><option value="Ленинградская область"></option><option value="Воронеж"></option><option value="Воронежская область"></option><option value="Брянск"></option><option value="Брянская область"></option><option value="Клинцы"></option><option value="Владимир"></option><option value="Владимирская область"></option><option value="Новосибирск"></option><option value="Новосибирская область"></option><option value="Екатеринбург"></option><option value="Свердловская область"></option><option value="Урал"></option><option value="Казань"></option><option value="Татарстан"></option><option value="Нижний Новгород"></option><option value="Нижегородская область"></option><option value="Челябинск"></option><option value="Челябинская область"></option><option value="Самара"></option><option value="Самарская область"></option><option value="Омск"></option><option value="Омская область"></option><option value="Ростов-на-Дону"></option><option value="Ростовская область"></option><option value="Уфа"></option><option value="Башкортостан"></option><option value="Башкирия"></option><option value="Красноярск"></option><option value="Красноярский край"></option><option value="Пермь"></option><option value="Пермский край"></option><option value="Волгоград"></option><option value="Волгоградская область"></option><option value="Краснодар"></option><option value="Краснодарский край"></option><option value="Кубань"></option><option value="Сочи"></option><option value="Крым"></option><option value="Симферополь"></option><option value="Севастополь"></option><option value="Саратов"></option><option value="Саратовская область"></option><option value="Тюмень"></option><option value="Тюменская область"></option><option value="Ижевск"></option><option value="Удмуртия"></option><option value="Барнаул"></option><option value="Алтай"></option><option value="Алтайский край"></option><option value="Иркутск"></option><option value="Иркутская область"></option><option value="Байкал"></option><option value="Хабаровск"></option><option value="Хабаровский край"></option><option value="Владивосток"></option><option value="Приморский край"></option><option value="Ярославль"></option><option value="Ярославская область"></option><option value="Махачкала"></option><option value="Дагестан"></option><option value="Томск"></option><option value="Томская область"></option><option value="Оренбург"></option><option value="Оренбургская область"></option><option value="Кемерово"></option><option value="Кемеровская область"></option><option value="Кузбасс"></option><option value="Рязань"></option><option value="Рязанская область"></option><option value="Астрахань"></option><option value="Астраханская область"></option><option value="Пенза"></option><option value="Пензенская область"></option><option value="Киров"></option><option value="Кировская область"></option><option value="Липецк"></option><option value="Липецкая область"></option><option value="Чебоксары"></option><option value="Чувашия"></option><option value="Калининград"></option><option value="Калининградская область"></option><option value="Тула"></option><option value="Тульская область"></option><option value="Курск"></option><option value="Курская область"></option><option value="Ставрополь"></option><option value="Ставропольский край"></option><option value="Тверь"></option><option value="Тверская область"></option><option value="Белгород"></option><option value="Белгородская область"></option><option value="Архангельск"></option><option value="Архангельская область"></option><option value="Мурманск"></option><option value="Мурманская область"></option><option value="Калуга"></option><option value="Калужская область"></option><option value="Смоленск"></option><option value="Смоленская область"></option><option value="Вологда"></option><option value="Вологодская область"></option><option value="Орёл"></option><option value="Орловская область"></option><option value="Тамбов"></option><option value="Тамбовская область"></option><option value="Кострома"></option><option value="Костромская область"></option><option value="Иваново"></option><option value="Ивановская область"></option><option value="Псков"></option><option value="Псковская область"></option><option value="Великий Новгород"></option><option value="Новгородская область"></option><option value="Карелия"></option><option value="Петрозаводск"></option><option value="Коми"></option><option value="Сыктывкар"></option><option value="Якутск"></option><option value="Якутия"></option><option value="Камчатка"></option><option value="Петропавловск-Камчатский"></option><option value="Сахалин"></option><option value="Южно-Сахалинск"></option><option value="Магадан"></option><option value="Магаданская область"></option><option value="Сургут"></option><option value="Ханты-Мансийск"></option><option value="Югра"></option><option value="Салехард"></option><option value="Ямал"></option><option value="Улан-Удэ"></option><option value="Бурятия"></option><option value="Чита"></option><option value="Забайкалье"></option><option value="Благовещенск"></option><option value="Амурская область"></option><option value="Владикавказ"></option><option value="Северная Осетия"></option><option value="Осетия"></option><option value="Грозный"></option><option value="Чечня"></option><option value="Нальчик"></option><option value="Кабардино-Балкария"></option><option value="Черкесск"></option><option value="Карачаево-Черкесия"></option><option value="Майкоп"></option><option value="Адыгея"></option><option value="Элиста"></option><option value="Калмыкия"></option><option value="Саранск"></option><option value="Мордовия"></option><option value="Йошкар-Ола"></option><option value="Марий Эл"></option><option value="Абакан"></option><option value="Хакасия"></option><option value="Кызыл"></option><option value="Тыва"></option><option value="Минск"></option><option value="Беларусь"></option><option value="Белоруссия"></option><option value="Брест"></option><option value="Витебск"></option><option value="Гомель"></option><option value="Гродно"></option><option value="Могилёв"></option><option value="Киев"></option><option value="Украина"></option><option value="Харьков"></option><option value="Одесса"></option><option value="Днепр"></option><option value="Львов"></option><option value="Донецк"></option><option value="Запорожье"></option><option value="Алматы"></option><option value="Астана"></option><option value="Казахстан"></option><option value="Шымкент"></option><option value="Караганда"></option><option value="Ташкент"></option><option value="Узбекистан"></option><option value="Самарканд"></option><option value="Бухара"></option><option value="Бишкек"></option><option value="Кыргызстан"></option><option value="Киргизия"></option><option value="Душанбе"></option><option value="Таджикистан"></option><option value="Ашхабад"></option><option value="Туркменистан"></option><option value="Баку"></option><option value="Азербайджан"></option><option value="Ереван"></option><option value="Армения"></option><option value="Тбилиси"></option><option value="Грузия"></option><option value="Батуми"></option><option value="Кишинёв"></option><option value="Молдова"></option><option value="Молдавия"></option><option value="Рига"></option><option value="Латвия"></option><option value="Вильнюс"></option><option value="Литва"></option><option value="Таллин"></option><option value="Эстония"></option></datalist>
+
+    <div class="field-group">
+      <label>1. Земля корней — линия мамы (Откуда родом предки по маме)</label>
+      <input type="text" id="cityMom" list="citiesList" placeholder="Например: Воронеж, Брянская область, Алтай...">
+    </div>
+    <div class="field-group">
+      <label>2. Земля корней — линия папы (Откуда родом предки по папе)</label>
+      <input type="text" id="cityDad" list="citiesList" placeholder="Например: Владимир, Урал, Беларусь...">
+    </div>
+    <div class="field-group">
+      <label>3. Место вашего рождения (Ваша природная водная стихия)</label>
+      <input type="text" id="cityBirth" list="citiesList" placeholder="Например: Москва, Санкт-Петербург, Казань...">
+    </div>
+    <div class="field-group">
+      <label>4. Где вы живёте сейчас (Атмосфера и воздушный поток)</label>
+      <input type="text" id="cityCurrent" list="citiesList" placeholder="Например: Сочи, Екатеринбург, Минск...">
+    </div>
+
+    <button type="button" class="btn-main" id="calcBtn">Раскрыть мои Семена Пространства</button>
+  </section>
+
+  <div id="limitSection"></div>
+  <div id="resultSection"></div>
+  <div id="masterSection"></div>
+
+  <footer>Авторская система «Королева Алхимии» • Семена Пространства • Все права защищены</footer>
+</div>
+
+<script id="appConfigScript">window.APP_CONFIG = {"isClientMode":true,"tariffKey":"lux_trial","masterName":"Люкс проба","masterRole":"Родолог и проводник","masterContact":"https://t.me","masterGreeting":"Нажмите кнопку ниже — ваши архетипы земли, воды и воздуха автоматически скопируются для отправки мне в личные сообщения.","queenUrl":"https://koroleva_alhimi","luxBgStyle":"none","uploadedAvatarData":"data:image/jpeg;base64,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"};</script>
+
+
+<script>
+var DEFAULT_AVATAR = "data:image/svg+xml;utf8," + encodeURIComponent('<svg xmlns="http://w3.org" viewBox="0 0 100 100"><defs><linearGradient id="g1" x1="0" y1="0" x2="1" y2="1"><stop offset="0%" stop-color="#9b4dca"/><stop offset="100%" stop-color="#e879f9"/></linearGradient></defs><circle cx="50" cy="50" r="50" fill="url(#g1)"/><circle cx="50" cy="50" r="34" fill="none" stroke="#fff" stroke-width="2" opacity="0.8"/><path d="M50 22 L56 44 L78 50 L56 56 L50 78 L44 56 L22 50 L44 44 Z" fill="#fff"/></svg>');
+
+var LUX_BACKGROUNDS = {
+  none: { name: "Базовый чистый", css: "none", preview: "#faf2f8" },
+  bg1:  { name: "1. Алхимическое сияние", css: "radial-gradient(circle at 15% 15%, rgba(192,132,252,0.52) 0%, transparent 48%), radial-gradient(circle at 85% 25%, rgba(244,114,182,0.45) 0%, transparent 48%), linear-gradient(135deg, #f5d0fe 0%, #fae8ff 50%, #e9d5ff 100%)", preview: "linear-gradient(135deg, #e879f9, #c084fc)" },
+  bg2:  { name: "2. Шёлковый закат", css: "linear-gradient(135deg, #ffe4e6 0%, #fecdd3 35%, #fef08a 75%, #f5d0fe 100%)", preview: "linear-gradient(135deg, #fda4af, #fde047)" },
+  bg3:  { name: "3. Изумрудный лес", css: "radial-gradient(circle at 80% 15%, rgba(16,185,129,0.45) 0%, transparent 50%), linear-gradient(160deg, #d1fae5 0%, #a7f3d0 50%, #bae6fd 100%)", preview: "linear-gradient(135deg, #34d399, #7dd3fc)" },
+  bg4:  { name: "4. Небесный перламутр", css: "radial-gradient(circle at 20% 80%, rgba(56,189,248,0.48) 0%, transparent 50%), linear-gradient(135deg, #e0f2fe 0%, #bae6fd 50%, #c7d2fe 100%)", preview: "linear-gradient(135deg, #38bdf8, #818cf8)" },
+  bg5:  { name: "5. Лимонное солнце", css: "radial-gradient(circle at 50% 10%, rgba(250,204,21,0.48) 0%, transparent 55%), linear-gradient(180deg, #fefce8 0%, #fef9c3 55%, #fef08a 100%)", preview: "linear-gradient(135deg, #fef08a, #facc15)" },
+  bg6:  { name: "6. Лавандовый туман", css: "radial-gradient(circle at 75% 75%, rgba(139,92,246,0.45) 0%, transparent 50%), linear-gradient(135deg, #ede9fe 0%, #ddd6fe 50%, #fbcfe8 100%)", preview: "linear-gradient(135deg, #a78bfa, #f472b6)" },
+  bg7:  { name: "7. Розовый кварц", css: "radial-gradient(circle at 25% 25%, rgba(244,63,94,0.38) 0%, transparent 50%), linear-gradient(135deg, #ffe4e6 0%, #fbcfe8 55%, #f5d0fe 100%)", preview: "linear-gradient(135deg, #fb7185, #e879f9)" },
+  bg8:  { name: "8. Северное сияние", css: "radial-gradient(circle at 15% 20%, rgba(20,184,166,0.45) 0%, transparent 45%), radial-gradient(circle at 85% 70%, rgba(147,51,234,0.4) 0%, transparent 50%), linear-gradient(135deg, #ccfbf1 0%, #c7d2fe 50%, #e9d5ff 100%)", preview: "linear-gradient(135deg, #2dd4bf, #a855f7)" }
+};
+
+var SEASONS = {
+  spring:   { bg: "#effaf2", card: "rgba(255,255,255,0.93)", text: "#183320", muted: "#4a7055", accent: "#228b46", soft: "#d6f5e0", border: "#b3e3c3", deco: "💧" },
+  summer:   { bg: "#fefce8", card: "rgba(255,255,255,0.94)", text: "#3b3804", muted: "#757018", accent: "#ca9a04", soft: "#fef9c3", border: "#fde047", deco: "🍓" },
+  autumn:   { bg: "#fdf0f0", card: "rgba(255,255,255,0.93)", text: "#3d0d10", muted: "#7d3237", accent: "#a61c1c", soft: "#f7cfcf", border: "#e39d9d", deco: "🍁" },
+  winter:   { bg: "#ebf7ff", card: "rgba(255,255,255,0.93)", text: "#0c2d48", muted: "#3b698c", accent: "#0284c7", soft: "#d1eeff", border: "#99d6fa", deco: "❄️" },
+  holidays: { bg: "#faf2f8", card: "rgba(255,255,255,0.93)", text: "#361d38", muted: "#734c75", accent: "#9b4dca", soft: "#f2dff7", border: "#e0c1e8", deco: "✨" }
+};
+
+var CURRENT_SEASON = "holidays";
+
+function renderLuxDecorations() {
+  var old = document.getElementById("luxDecoLayer");
+  if (old) old.remove();
+  var isLux = (typeof TARIFFS !== "undefined" && TARIFFS[window.APP_CONFIG.tariffKey]) ? TARIFFS[window.APP_CONFIG.tariffKey].lux : true;
+  if (!isLux) return;
+
+  var s = SEASONS[CURRENT_SEASON] || SEASONS.holidays;
+  var layer = document.createElement("div");
+  layer.id = "luxDecoLayer";
+  layer.style.cssText = "position:fixed;inset:0;pointer-events:none;overflow:hidden;z-index:1;";
+  if (!document.getElementById("luxDecoAnim")) {
+    var st = document.createElement("style");
+    st.id = "luxDecoAnim";
+    st.textContent = "@keyframes luxFall{0%{transform:translateY(-8vh) rotate(0deg);opacity:0;}15%{opacity:0.78;}85%{opacity:0.78;}100%{transform:translateY(105vh) rotate(360deg);opacity:0;}}";
+    document.head.appendChild(st);
+  }
+  for (var i = 0; i < 14; i++) {
+    var item = document.createElement("div");
+    item.textContent = s.deco;
+    var left = (i * 7.1 + 3) % 96;
+    var dur = 8 + (i % 6) * 2.2;
+    var delay = -(i * 1.3);
+    var size = 14 + (i % 4) * 4;
+    item.style.cssText = "position:absolute;top:-30px;left:" + left + "%;font-size:" + size + "px;animation:luxFall " + dur + "s linear " + delay + "s infinite;";
+    layer.appendChild(item);
+  }
+  document.body.appendChild(layer);
+}
+
+function applySeason(key) {
+  CURRENT_SEASON = key || "holidays";
+  var p = SEASONS[CURRENT_SEASON] || SEASONS.holidays;
+  var r = document.documentElement.style;
+  r.setProperty("--bg", p.bg);
+  r.setProperty("--card", p.card);
+  r.setProperty("--text", p.text);
+  r.setProperty("--muted", p.muted);
+  r.setProperty("--accent", p.accent);
+  r.setProperty("--accent-soft", p.soft);
+  r.setProperty("--border", p.border);
+  var btns = document.querySelectorAll(".season-btn");
+  for (var i = 0; i < btns.length; i++) {
+    btns[i].classList.toggle("active", btns[i].getAttribute("data-season") === CURRENT_SEASON);
+  }
+  renderLuxDecorations();
+}
+
+document.getElementById("seasonBar").addEventListener("click", function(e) {
+  var btn = e.target.closest(".season-btn");
+  if (btn) applySeason(btn.getAttribute("data-season"));
+});
+</script>
+
+
+
+<script>
+var CLIENT_DB = {};
+CLIENT_DB.earth = [
+  { id: 1, title: "Степной Чернозём — Архетип Щедрого Изобилия", memory: "Плодородная земля закладывает природную щедрость, умение создавать уют, кормить и поддерживать близких. Но иногда эта глубина рождает привычку тащить всё на себе и брать ответственность за всю семью.", gift: "Способность превращать любое начинание в богатый урожай и давать надёжную опору другим людям.", phrase: "Я принимаю щедрость и силу моего рода. Мне не нужно надрываться, чтобы заслужить право на изобилие, отдых и радость." },
+  { id: 2, title: "Супесь — Архетип Чувствительной Границы", memory: "Лёгкая, подвижная почва хранит память обережности и умения быстро чувствовать перемены. Род учился не держаться за лишнее, беречь своё пространство и вовремя уходить от опасности.", gift: "Тонкая интуиция, гибкость мышления и умение мягко обходить острые углы.", phrase: "Я в безопасности в этом мире. Мои границы живые и надёжные, а моё сердце открыто для тепла и доверия." },
+  { id: 3, title: "Суглинки — Архетип Стойкого Терпения", memory: "Плотная, основательная земля закладывает трудолюбие, верность слову, умение строить на века и доводить начатое до конца, даже когда вокруг меняются времена.", gift: "Внутренний стержень, надёжность и талант создавать прочный фундамент в семье и деле.", phrase: "Я благодарю свой род за выносливость и силу. Сегодня я выбираю строить свою жизнь не из тяжести, а из вдохновения и лёгкости." },
+  { id: 4, title: "Желтозём — Архетип Тонкого Труда и Деталей", memory: "Эта земля учит внимательности, бережному отношению к ресурсам и умению выращивать результат шаг за шагом, вкладывая душу в каждый день.", gift: "Мастерство в своём деле, терпеливая мудрость и умение видеть ценность в малом.", phrase: "Каждый мой шаг имеет ценность. Я разрешаю себе видеть плоды своего труда и с благодарностью принимать награду." },
+  { id: 5, title: "Коричневая Средиземноморская Почва — Архетип Солнечного Достоинства", memory: "Тёплая земля южных склонов дарит любовь к красоте, вкусу жизни, гостеприимству и умение сохранять внутреннее тепло даже в засушливые периоды.", gift: "Природный магнетизм, чувство эстетики и умение украшать пространство вокруг себя.", phrase: "Я разрешаю себе наслаждаться вкусом жизни в мире и согласии. Мне не нужны бури, чтобы чувствовать себя живым и счастливым." },
+  { id: 6, title: "Серозёмы Пустыни — Архетип Внутренней Стойкости", memory: "Земля широких пространств закаляет характер, учит обходиться самым главным, полагаться на собственную смекалку и находить скрытые источники воды там, где другие видят пустоту.", gift: "Самодостаточность, ясность ума и умение выживать и побеждать в любых условиях.", phrase: "Я отпускаю режим выживания. В моём настоящем достаточно влаги, любви, поддержки и щедрого изобилия." },
+
+  { id: 7, title: "Тундровые Глеевые Земли — Архетип Бережного Сбережения", memory: "Северная земля учит глубокому покою, умению беречь внутренний огонь, не тратить силы на пустое и хранить верность самым близким.", gift: "Глубокая выдержка, спокойствие в любую бурю и умение видеть самую суть вещей.", phrase: "Холод прошлых лет остался позади. Я разрешаю себе душевное тепло, открытость и щедрый расцвет в настоящем." },
+  { id: 8, title: "Аллювиальные Поймы Рек — Архетип Живого Обновления", memory: "Земля речных долин рождает общительность, подвижность, умение объединять разных людей и легко восстанавливаться после любых перемен.", gift: "Коммуникабельность, мягкая сила и способность притягивать нужных союзников.", phrase: "Я — полноводная река в своих берегах. Я умею щедро делиться теплом, сохраняя верность себе и своим целям." },
+  { id: 9, title: "Ферраллитные Красные Земли — Архетип Яркой Жизненной Силы", memory: "Насыщенная тёплая почва дарит смелость проявляться, богатую эмоциональность, творческую щедрость и умение зажигать сердца вокруг.", gift: "Мощная энергия созидания, харизма и способность вдохновлять других на движение.", phrase: "Моя яркость и сила безопасны для меня и мира. Я разрешаю себе звучать в полную силу и радоваться своим победам." },
+  { id: 10, title: "Горные Каменистые Почвы — Архетип Несокрушимой Высоты", memory: "Горная порода формирует честь, прямоту, верность своим принципам и умение смотреть на жизнь широко, поднимаясь над мелкой суетой.", gift: "Стратегическое видение, достоинство и способность выдерживать масштабные задачи.", phrase: "Моя стойкость — это опора, а не каменная стена. Я разрешаю себе мягкость, нежность и поддержку близких." },
+  { id: 11, title: "Подзолистые Земли Тайги — Архетип Свободного Индивидуализма", memory: "Северный хвойный лес закладывает самостоятельность, изобретательность, наблюдательность и привычку опираться на собственный ум и руки.", gift: "Глубокая интуиция, независимость и умение создавать надёжную защиту вокруг себя.", phrase: "Мне больше не нужно идти через чащу в одиночку. Я разрешаю себе расти высоко и принимать помощь мира." },
+  { id: 12, title: "Антропогенные Городские Почвы — Архетип Творца Новой Реальности", memory: "Земля больших городов и перекрёстков учит быстро адаптироваться, соединять опыт разных поколений и создавать собственные правила жизни.", gift: "Гибкость, предпринимательский взгляд и умение находить возможности в любом пространстве.", phrase: "Я сам выбираю, какие семена сажать в свою жизнь. Моя история начинается здесь и сейчас в мире и согласии с родом." }
+];
+
+
+
+CLIENT_DB.water = [
+  { id: 1, title: "Залив — Архетип Свободного Горизонта", memory: "Вода северного залива соединяет пресную реку и большое море. Она даёт природную интеллигентность, сдержанную глубину, широту взглядов и умение чувствовать перемены издалека.", gift: "Дипломатичность, тонкий вкус, способность объединять разные миры и сохранять достоинство.", phrase: "Моя глубина безопасна для мира. Я разрешаю себе открывать сердце, делиться теплом и с радостью принимать любовь." },
+  { id: 2, title: "Болота — Архетип Глубинной Трансформации", memory: "Тихая скрытая вода хранит мощную внутреннюю силу, умение выдерживать любые бури внешне спокойно, глубоко чувствовать людей и превращать любой трудный опыт в мудрость.", gift: "Проницательность, психологическая глубина и способность возрождаться в новом качестве.", phrase: "Я выпускаю наружу всё, что долго копилось в глубине. Моя энергия течёт свободно, легко и созидательно." },
+  { id: 3, title: "Горный Водопад — Архетип Живого Прорыва", memory: "Стремительная вода гор дарит искренность, смелость, быстрый ум и непереносимость фальши — вы чувствуете правду мгновенно и умеете заряжать других живой энергией.", gift: "Скорость решений, яркая харизма и способность вдохновлять людей на смелые шаги.", phrase: "Мне не нужно всё время бежать, чтобы успеть. В тишине и паузе рождается моя самая точная сила." },
+  { id: 4, title: "Открытый Океан — Архетип Масштабного Потока", memory: "Большая вода рождения наделяет способностью вмещать крупные задачи, мыслить широко, чувствовать ритмы жизни и не бояться больших перемен.", gift: "Стратегическое видение, душевная щедрость и умение вести за собой.", phrase: "Я выхожу за пределы старых берегов. Моя жизнь течёт широко, свободно и в согласии с моим сердцем." },
+  { id: 5, title: "Великая Равнинная Река — Архетип Мудрого Течения", memory: "Широкая река закладывает природный такт, последовательность, умение сглаживать острые углы и мягко вести дела к результату без лишнего надрыва.", gift: "Способность объединять людей, устойчивость и талант находить общий язык с каждым.", phrase: "Я доверяю течению жизни, но сам выбираю направление. Я могу легко менять свой маршрут в любой момент." },
+  { id: 6, title: "Подземный Родник — Архетип Тайного Источника", memory: "Скрытый ключ дарит внутреннюю честность, верность своим принципам, богатый внутренний мир и таланты, которые раскрываются глубоко и основательно.", gift: "Неиссякаемый внутренний ресурс, самобытность и умение находить выход из любой ситуации.", phrase: "Моим талантам пришло время выйти на свет. Мир с радостью принимает то, что рождается внутри меня." },
+
+
+  { id: 7, title: "Закрытое Глубокое Озеро — Архетип Чистого Зеркала", memory: "Озеро рождения наделяет наблюдательностью, умением слышать несказанное, хранить важные тайны и создавать вокруг себя атмосферу спокойствия и доверия.", gift: "Глубокая интуиция, мудрость и природный дар тонкого психолога.", phrase: "Я позволяю своим чувствам свободно течь и обновляться. Я открыт миру без страха потерять свою глубину." },
+  { id: 8, title: "Деревенский Пруд — Архетип Тёплого Очага", memory: "Спокойная домашняя вода учит ценить близость, душевный уют, верность своим корням и умение бережно накапливать силы перед важным шагом.", gift: "Терпение, сердечность и способность создавать вокруг пространство тепла и принятия.", phrase: "Я впускаю свежий поток в свою жизнь. Всё отжившее уходит легко, освобождая место новому расцвету." },
+  { id: 9, title: "Древний Ледник — Архетип Кристальной Ясности", memory: "Чистая ледниковая вода приносит ясность ума, высокие идеалы, умение отличать истину от шелухи и сохранять внутренний покой в любых обстоятельствах.", gift: "Чистота намерений, стратегический ум и способность начинать любое дело с чистого листа.", phrase: "Я с радостью принимаю земную жизнь во всей её полноте. Мои высокие идеи легко обретают тёплую земную форму." },
+  { id: 10, title: "Кипящий Гейзер — Архетип Пробуждающей Силы", memory: "Горячая вода из недр земли даёт страсть к жизни, мощный творческий импульс, прямоту и способность быстро сдвигать с места застоявшиеся дела.", gift: "Витальная энергия, смелость первопроходца и талант запускать новые проекты.", phrase: "Мой внутренний огонь созидателен. Я управляю своей силой мягко, бережно и с любовью к себе." },
+  { id: 11, title: "Лесной Ручей — Архетип Живой Искренности", memory: "Звонкий лесной поток дарит тонкую чувствительность, лёгкость, творческое воображение и умение замечать красоту в простых повседневных вещах.", gift: "Искренность, исцеляющее присутствие и умение легко находить выход из лабиринтов.", phrase: "Моя чувствительность — мой дар, а не уязвимость. Я легко берегу свои границы с любовью и достоинством." },
+  { id: 12, title: "Термальный Источник — Архетип Целительного Тепла", memory: "Тёплая минеральная вода наделяет природным обаянием, душевной щедростью, умением согревать окружающих словом и восстанавливать силы после любых нагрузок.", gift: "Харизма, целительная мягкость и способность притягивать в жизнь удачу и поддержку.", phrase: "Я соединяю душевное тепло и внутренний стержень. Мои желания легко и радостно воплощаются в реальность." }
+];
+
+
+CLIENT_DB.air = [
+  { id: 1, title: "Степной Суховей — Архетип Вольной Свободы", memory: "Тёплый сухой ветер степей очищает пространство от лишней суеты, пробуждает жажду свободы, прямоту и смелость выходить за рамки привычных сценариев.", step: "Отпустите то, что стало тесным, и наполняйте каждый день живым общением и щедростью чувств.", phrase: "Ветер перемен приносит мне свободу и ясность. Моё сердце открыто для тёплого и бережного общения." },
+  { id: 2, title: "Морской Бриз — Архетип Свежего Дыхания", memory: "Прибрежный воздух смывает накопившуюся тяжесть, обновляет мысли, дарит лёгкость и учит доверять потоку перемен без лишнего напряжения.", step: "Чаще меняйте обстановку, гуляйте у воды и давайте идеям «проветриться» перед важным решением.", phrase: "Морской ветер наполняет меня свежестью и живой силой для лёгкого воплощения моих планов." },
+  { id: 3, title: "Разреженный Горный Воздух — Архетип Ясной Высоты", memory: "Воздух вершин поднимает над бытовой суетой, дарит стратегическое видение и помогает безошибочно отличать главное от второстепенного.", step: "Соединяйте свои высокие идеи и мечты с простыми, спокойными шагами на земле.", phrase: "Я смотрю широко, но твёрдо стою на земле. Моя высота помогает мне созидать в реальном мире." },
+  { id: 4, title: "Глухой Лесной Штиль — Архетип Целительной Тишины", memory: "Тихий лесной воздух восстанавливает силы, бережёт от лишнего шума и помогает услышать собственный истинный голос.", step: "Выделяйте время для уединения и отдыха — именно в тишине приходят ваши самые точные решения.", phrase: "Я дышу полной грудью в тишине и с радостью выхожу в мир, чтобы делиться своей мудростью." },
+  { id: 5, title: "Ураган и Вихрь Перемен — Архетип Стремительного Прорыва", memory: "Мощный поток этого пространства быстро убирает всё отжившее, ускоряет события и помогает за короткий срок пройти путь длиной в годы.", step: "Удерживайте свой внутренний центр спокойствия, пока пространство вокруг обновляется.", phrase: "В центре любого движения я остаюсь в покое и безопасности. Перемены работают на моё благо." },
+  { id: 6, title: "Грозовой Фронт — Архетип Очищающей Силы", memory: "Свежий воздух перед грозой обостряет интуицию, убирает иллюзии, даёт смелость говорить правду и начинать новый этап с чистого листа.", step: "Не копите напряжение внутри — переводите энергию в творчество, движение и честные решения.", phrase: "После каждой грозы приходит ясное небо. Я легко отпускаю старое и вхожу в светлое обновление." },
+
+  { id: 7, title: "Полярный Буран — Архетип Кристальной Собранности", memory: "Морозный северный воздух мгновенно проясняет голову, закаляет характер и помогает держать фокус на самых главных целях.", step: "Добавляйте в каждый день больше душевного тепла, живых встреч и бережной заботы о себе.", phrase: "Ясность этого воздуха даёт мне чистый ум, а тепло я рождаю в своём открытом сердце." },
+  { id: 8, title: "Южный Муссон — Архетип Щедрого Расцвета", memory: "Тёплый влажный поток расслабляет внутренние зажимы, пробуждает чувственность, творческое вдохновение и умение радоваться плодам своего труда.", step: "Направляйте тепло и изобилие этого пространства в творчество, красоту и живое общение.", phrase: "Я направляю щедрую энергию этого места в творчество, радость и процветание." },
+  { id: 9, title: "Городской Воздух — Архетип Большого Ритма", memory: "Пространство большого города открывает доступ к любым масштабам, людям и проектам, но требует умения вовремя возвращаться в свою тишину.", step: "Не пытайтесь успеть везде сразу — выберите один главный фокус дня и двигайтесь в своём темпе.", phrase: "В ритме большого города я выбираю свой темп. Я беру возможности, сохраняя покой внутри." },
+  { id: 10, title: "Утренний Туман — Архетип Мягкого Согласия", memory: "Плавный воздух долин и рек учит не спешить, доверять интуиции, мягко договариваться с людьми и находить союзников без борьбы.", step: "Сохраняйте свои личные границы, оставаясь открытым к тёплому сотрудничеству.", phrase: "Я легко нахожу общий язык с миром, оставаясь верным себе и своим главным ценностям." },
+  { id: 11, title: "Долинный Фён — Архетип Вдохновляющего Тепла", memory: "Тёплый ветер, спускающийся с гор в долину, приносит вдохновение, желание расти, учиться новому и открывать в себе свежие таланты.", step: "Доводите начатые идеи до завершения, опираясь на вдохновение этого пространства.", phrase: "Я направляю свежую энергию этого места в последовательные шаги и завершение начатого." },
+  { id: 12, title: "Высокая Стратосфера — Архетип Чистого Озарения", memory: "Прозрачный высотный поток дарит ясность взгляда, нестандартные решения и способность видеть закономерности там, где другие видят случайность.", step: "Заземляйте свои озарения в простых и понятных действиях каждого дня.", phrase: "Мои идеи ясны и светлы, и я с радостью воплощаю их в реальной земной жизни." }
+];
+
+
+
+var GEO_INDEX = {};
+(function() {
+  var rows = [
+    "Москва:12,2,9", "Московская область:3,2,9", "Подмосковье:3,2,9",
+    "Санкт-Петербург:11,1,2", "Петербург:11,1,2", "Питер:11,1,2", "Ленинград:11,1,2", "Ленинградская область:11,1,2",
+    "Воронеж:1,5,1", "Воронежская область:1,5,1", "Брянск:2,11,4", "Брянская область:2,11,4", "Клинцы:2,11,4",
+    "Владимир:3,11,10", "Владимирская область:3,11,10", "Новосибирск:11,5,7", "Новосибирская область:11,5,7",
+    "Екатеринбург:10,7,6", "Свердловская область:10,7,6", "Урал:10,7,6", "Казань:3,5,10", "Татарстан:3,5,10",
+    "Нижний Новгород:3,5,10", "Нижегородская область:3,5,10", "Челябинск:10,7,6", "Челябинская область:10,7,6",
+    "Самара:1,5,1", "Самарская область:1,5,1", "Омск:1,7,1", "Омская область:1,7,1",
+    "Ростов-на-Дону:1,5,1", "Ростовская область:1,5,1", "Уфа:10,3,11", "Башкортостан:10,3,11", "Башкирия:10,3,11",
+    "Красноярск:11,5,4", "Красноярский край:11,5,4", "Пермь:11,5,4", "Пермский край:11,5,4",
+    "Волгоград:6,5,1", "Волгоградская область:6,5,1", "Краснодар:1,12,8", "Краснодарский край:1,12,8", "Кубань:1,12,8",
+    "Сочи:5,4,8", "Крым:5,4,2", "Симферополь:5,4,2", "Севастополь:5,4,2",
+    "Саратов:1,5,1", "Саратовская область:1,5,1", "Тюмень:11,2,7", "Тюменская область:11,2,7",
+    "Ижевск:11,6,4", "Удмуртия:11,6,4", "Барнаул:1,5,11", "Алтай:10,9,3", "Алтайский край:1,5,11",
+    "Иркутск:10,7,3", "Иркутская область:10,7,3", "Байкал:10,7,3", "Хабаровск:11,5,8", "Хабаровский край:11,5,8",
+    "Владивосток:9,4,2", "Приморский край:9,4,2", "Ярославль:3,5,10", "Ярославская область:3,5,10",
+    "Махачкала:10,4,11", "Дагестан:10,4,11", "Томск:11,2,4", "Томская область:11,2,4",
+    "Оренбург:6,5,1", "Оренбургская область:6,5,1", "Кемерово:11,3,6", "Кемеровская область:11,3,6", "Кузбасс:11,3,6",
+    "Рязань:3,5,10", "Рязанская область:3,5,10", "Астрахань:8,5,1", "Астраханская область:8,5,1",
+    "Пенза:1,8,10", "Пензенская область:1,8,10", "Киров:11,11,4", "Кировская область:11,11,4",
+    "Липецк:1,5,10", "Липецкая область:1,5,10", "Чебоксары:3,5,10", "Чувашия:3,5,10",
+    "Калининград:2,1,2", "Калининградская область:2,1,2", "Тула:3,8,10", "Тульская область:3,8,10",
+    "Курск:1,8,10", "Курская область:1,8,10", "Ставрополь:1,12,11", "Ставропольский край:1,12,11",
+    "Тверь:3,7,10", "Тверская область:3,7,10", "Белгород:1,6,10", "Белгородская область:1,6,10",
+    "Архангельск:7,4,7", "Архангельская область:7,4,7", "Мурманск:7,4,7", "Мурманская область:7,4,7",
+    "Калуга:3,11,10", "Калужская область:3,11,10", "Смоленск:2,11,10", "Смоленская область:2,11,10",
+
+
+    "Вологда:11,7,4", "Вологодская область:11,7,4", "Орёл:1,8,10", "Орловская область:1,8,10",
+    "Тамбов:1,8,10", "Тамбовская область:1,8,10", "Кострома:11,5,4", "Костромская область:11,5,4",
+    "Иваново:3,8,10", "Ивановская область:3,8,10", "Псков:2,7,2", "Псковская область:2,7,2",
+    "Великий Новгород:11,7,10", "Новгородская область:11,7,10", "Карелия:10,7,4", "Петрозаводск:10,7,4",
+    "Коми:7,5,7", "Сыктывкар:7,5,7", "Якутск:7,9,7", "Якутия:7,9,7", "Камчатка:10,10,5", "Петропавловск-Камчатский:10,10,5",
+    "Сахалин:11,4,2", "Южно-Сахалинск:11,4,2", "Магадан:7,4,7", "Магаданская область:7,4,7",
+    "Сургут:7,2,7", "Ханты-Мансийск:7,2,7", "Югра:7,2,7", "Салехард:7,4,7", "Ямал:7,4,7",
+    "Улан-Удэ:10,7,3", "Бурятия:10,7,3", "Чита:10,3,3", "Забайкалье:10,3,3", "Благовещенск:8,5,8", "Амурская область:8,5,8",
+    "Владикавказ:10,3,3", "Северная Осетия:10,3,3", "Осетия:10,3,3", "Грозный:10,3,11", "Чечня:10,3,11",
+    "Нальчик:10,3,3", "Кабардино-Балкария:10,3,3", "Черкесск:10,3,3", "Карачаево-Черкесия:10,3,3",
+    "Майкоп:1,3,11", "Адыгея:1,3,11", "Элиста:6,7,1", "Калмыкия:6,7,1", "Саранск:1,8,10", "Мордовия:1,8,10",
+    "Йошкар-Ола:11,11,4", "Марий Эл:11,11,4", "Абакан:10,5,3", "Хакасия:10,5,3", "Кызыл:10,3,3", "Тыва:10,3,3",
+    "Минск:2,2,10", "Беларусь:2,2,10", "Белоруссия:2,2,10", "Брест:2,8,10", "Витебск:2,7,10", "Гомель:2,5,10", "Гродно:2,11,10", "Могилёв:2,5,10",
+    "Киев:1,5,10", "Украина:1,5,10", "Харьков:1,8,1", "Одесса:1,4,2", "Днепр:1,5,1", "Львов:3,11,10", "Донецк:1,8,1", "Запорожье:1,5,1",
+    "Алматы:5,3,11", "Астана:6,7,1", "Казахстан:6,7,1", "Шымкент:6,6,11", "Караганда:6,7,1",
+    "Ташкент:6,6,11", "Узбекистан:6,6,11", "Самарканд:6,6,11", "Бухара:6,6,1",
+    "Бишкек:10,3,3", "Кыргызстан:10,3,3", "Киргизия:10,3,3", "Душанбе:10,3,3", "Таджикистан:10,3,3",
+    "Ашхабад:6,6,1", "Туркменистан:6,6,1", "Баку:6,4,5", "Азербайджан:6,4,5",
+    "Ереван:10,3,3", "Армения:10,3,3", "Тбилиси:5,3,11", "Грузия:5,3,11", "Батуми:4,4,8",
+    "Кишинёв:1,5,10", "Молдова:1,5,10", "Молдавия:1,5,10", "Рига:2,1,2", "Латвия:2,1,2", "Вильнюс:3,7,10", "Литва:3,7,10", "Таллин:11,1,2", "Эстония:11,1,2"
+  ];
+  var dl = document.getElementById("citiesList");
+  var seen = {};
+  for (var i = 0; i < rows.length; i++) {
+    var p = rows[i].split(":");
+    var label = p[0];
+    var key = label.toLowerCase().replace(/ё/g, "е");
+    var n = p[1].split(",");
+    GEO_INDEX[key] = [parseInt(n[0], 10), parseInt(n[1], 10), parseInt(n[2], 10)];
+    if (dl && !seen[label] && label !== "Петербург" && label !== "Питер" && label !== "Ленинград") {
+      seen[label] = true;
+      var opt = document.createElement("option");
+      opt.value = label;
+      dl.appendChild(opt);
+    }
+  }
+})();
+
+
+
+
+
+
+
+function resolveLocation(rawInput) {
+  var clean = (rawInput || "").trim().toLowerCase().replace(/ё/g, "е");
+  if (!clean) return null;
+  for (var key in GEO_INDEX) {
+    if (clean.indexOf(key) !== -1 || key.indexOf(clean) !== -1) {
+      var ids = GEO_INDEX[key];
+      return {
+        place: rawInput.trim(),
+        isApprox: false,
+        earth: CLIENT_DB.earth[ids[0] - 1],
+        water: CLIENT_DB.water[ids[1] - 1],
+        air: CLIENT_DB.air[ids[2] - 1]
+      };
+    }
+  }
+  var hash = 0;
+  for (var j = 0; j < clean.length; j++) {
+    hash = ((hash << 5) - hash) + clean.charCodeAt(j);
+    hash |= 0;
+  }
+  var abs = Math.abs(hash);
+  return {
+    place: rawInput.trim(),
+    isApprox: true,
+    earth: CLIENT_DB.earth[abs % 12],
+    water: CLIENT_DB.water[(abs * 3 + 5) % 12],
+    air: CLIENT_DB.air[(abs * 7 + 2) % 12]
+  };
+}
+
+function buildAlchemyResult() {
+  var momRaw = document.getElementById("cityMom").value.trim();
+  var dadRaw = document.getElementById("cityDad").value.trim();
+  var birthRaw = document.getElementById("cityBirth").value.trim();
+  var currentRaw = document.getElementById("cityCurrent").value.trim();
+
+  if (!momRaw && !dadRaw && !birthRaw && !currentRaw) {
+    alert("Пожалуйста, укажите хотя бы один город, область, республику или страну.");
+    return null;
+  }
+
+  var mom = momRaw ? resolveLocation(momRaw) : null;
+  var dad = dadRaw ? resolveLocation(dadRaw) : null;
+  var birth = birthRaw ? resolveLocation(birthRaw) : null;
+  var cur = currentRaw ? resolveLocation(currentRaw) : null;
+
+  var approxList = [];
+  if (mom && mom.isApprox) approxList.push(mom.place);
+  if (dad && dad.isApprox) approxList.push(dad.place);
+  if (birth && birth.isApprox) approxList.push(birth.place);
+  if (cur && cur.isApprox) approxList.push(cur.place);
+
+  var synthesis = "";
+  if (mom && dad) {
+    var mName = mom.earth.title.split("—")[0].trim();
+    var dName = dad.earth.title.split("—")[0].trim();
+    if (mom.earth.id === dad.earth.id) {
+      synthesis += "Обе ветви вашего рода (по маме и по папе) опираются на единую почву — «" + mName + "». Это даёт цельный, глубокий внутренний фундамент и природную устойчивость. ";
+    } else {
+      synthesis += "В вас соединились две разные природные земли: материнская («" + mName + "») и отцовская («" + dName + "»). Ваша особая сила раскрывается на стыке этих двух крыльев, когда вы опираетесь на оба дара рода. ";
+    }
+  } else if (mom || dad) {
+    synthesis += "Ваша родовая опора строится через землю «" + (mom || dad).earth.title.split("—")[0].trim() + "». ";
+  }
+
+  if (birth) {
+    synthesis += "Вода места вашего рождения («" + birth.water.title.split("—")[0].trim() + "», " + birth.place + ") задаёт ваш природный способ чувствовать мир, проживать эмоции и находить общий язык с людьми. ";
+  }
+
+  if (cur) {
+    var airName = cur.air.title.split("—")[0].trim();
+    if (mom || dad) {
+      var anchor = (mom || dad).earth.title.split("—")[0].trim();
+      var isSame = (mom && mom.place.toLowerCase() === cur.place.toLowerCase()) || (dad && dad.place.toLowerCase() === cur.place.toLowerCase());
+      if (isSame) {
+        synthesis += "Сейчас вы живёте на земле своих корней (" + cur.place + "). Воздушный поток («" + airName + "») питает вас силой рода — важно лишь давать себе простор для личного масштаба и новых горизонтов.";
+      } else {
+        synthesis += "Вы перенесли семена своей родовой земли («" + anchor + "») в новое пространство жизни — «" + airName + "» (" + cur.place + "). Атмосфера этого места помогает раскрыть таланты, которые в роду оставались в глубине.";
+      }
+    } else {
+      synthesis += "Сейчас ваше состояние и ритм во многом формирует атмосфера места жизни — «" + airName + "» (" + cur.place + ").";
+    }
+  }
+
+  return { mom: mom, dad: dad, birth: birth, cur: cur, synthesis: synthesis, approxList: approxList };
+}
+</script>
+
+
+
+<script>
+var TARIFFS = {
+  test:      { name: "Тест",       limit: 15,       lux: false, canEditAvatar: false },
+  econom:    { name: "Эконом",     limit: 50,       lux: false, canEditAvatar: false },
+  promo:     { name: "Раскрутка",  limit: 100,      lux: false, canEditAvatar: false },
+  profi:     { name: "Профи",      limit: Infinity, lux: false, canEditAvatar: false },
+  lux_trial: { name: "Люкс Проба", limit: 5,        lux: true,  canEditAvatar: false },
+  lux:       { name: "Люкс",       limit: Infinity, lux: true,  canEditAvatar: true  }
+};
+
+function compressImage(file, callback) {
+  var reader = new FileReader();
+  reader.onload = function(e) {
+    var img = new Image();
+    img.onload = function() {
+      var canvas = document.createElement("canvas");
+      var max = 300;
+      var w = img.width, h = img.height;
+      if (w > h) { if (w > max) { h *= max / w; w = max; } }
+      else { if (h > max) { w *= max / h; h = max; } }
+      canvas.width = w; canvas.height = h;
+      canvas.getContext("2d").drawImage(img, 0, 0, w, h);
+      callback(canvas.toDataURL("image/jpeg", 0.82));
+    };
+    img.src = e.target.result;
+  };
+  reader.readAsDataURL(file);
+}
+
+function getUsedCount() {
+  var k = "semena_client_used_" + (window.APP_CONFIG.tariffKey || "test");
+  return parseInt(localStorage.getItem(k) || "0", 10);
+}
+
+function getEffectiveProfile() {
+  var c = window.APP_CONFIG;
+  var prof = {
+    name: c.masterName || "",
+    role: c.masterRole || "",
+    contact: c.masterContact || "",
+    greeting: c.masterGreeting || ""
+  };
+  try {
+    var saved = localStorage.getItem("semena_live_profile");
+    if (saved) {
+      var parsed = JSON.parse(saved);
+      if (parsed.name !== undefined) prof.name = parsed.name;
+      if (parsed.role !== undefined) prof.role = parsed.role;
+      if (parsed.contact !== undefined) prof.contact = parsed.contact;
+      if (parsed.greeting !== undefined) prof.greeting = parsed.greeting;
+    }
+  } catch (e) {}
+  return prof;
+}
+
+function getActiveAvatarSrc() {
+  var c = window.APP_CONFIG;
+  var t = TARIFFS[c.tariffKey] || TARIFFS.test;
+  if (t.canEditAvatar) {
+    try {
+      var custom = localStorage.getItem("semena_lux_custom_ava");
+      if (custom) return custom;
+    } catch (e) {}
+  }
+  if (c.uploadedAvatarData) return c.uploadedAvatarData;
+  return DEFAULT_AVATAR;
+}
+
+function renderLayerCard(numTitle, place, item, isAir) {
+  var extraLabel = isAir ? "Гармонизирующий шаг в пространстве жизни (" + place + "):" : "Главный природный дар:";
+  var extraText = isAir ? item.step : item.gift;
+  var memLabel = isAir ? "Атмосфера и поток (" + place + "):" : "Характер и память места (" + place + "):";
+  return '<div class="card">' +
+    '<div class="step-title">' + numTitle + '</div>' +
+    '<div style="padding:10px 12px; border-radius:12px; border:1px solid var(--border); background:var(--bg); font-weight:700; color:var(--accent); margin-bottom:10px;">' + item.title + '</div>' +
+    '<div style="font-size:0.93rem; margin-bottom:10px;"><strong>' + memLabel + '</strong> ' + item.memory + '</div>' +
+    '<div style="font-size:0.93rem; margin-bottom:12px;"><strong>' + extraLabel + '</strong> ' + extraText + '</div>' +
+    '<div style="font-size:0.94rem; padding:12px 14px; border-radius:12px; background:var(--accent-soft); border-left:3.5px solid var(--accent);">' +
+      '<strong>Гармонизирующая фраза на принятие реальности и разрешение:</strong> «' + item.phrase + '»' +
+    '</div>' +
+  '</div>';
+}
+
+
+window.LAST_SUMMARY_TEXT = "";
+
+function renderResultView(data) {
+  var lines = ["Моя карта «Семена Пространства»:"];
+  var html = '<button type="button" class="btn-outline no-print" onclick="window.print()">⬇ Скачать мою карту Семена Пространства в PDF</button>';
+
+  if (data.approxList && data.approxList.length > 0) {
+    html += '<div class="card no-print" style="background:var(--accent-soft); border-style:dashed;">' +
+      '<div style="font-size:0.9rem; font-weight:700; margin-bottom:4px;">💡 Подсказка по уточнению населённого пункта</div>' +
+      '<div style="font-size:0.86rem; color:var(--muted);">Вы указали редкое село или посёлок («' + data.approxList.join('», «') + '»). Если хотите максимально точный расчёт по природной зоне, допишите рядом область или республику (например: <strong>село Отрадное, Воронежская область</strong>).</div>' +
+    '</div>';
+  }
+
+  if (data.mom) {
+    html += renderLayerCard("1. Слой Земли: Предки по линии мамы", data.mom.place, data.mom.earth, false);
+    lines.push("• Земля мамы (" + data.mom.place + "): " + data.mom.earth.title);
+  }
+  if (data.dad) {
+    html += renderLayerCard("2. Слой Земли: Предки по линии папы", data.dad.place, data.dad.earth, false);
+    lines.push("• Земля папы (" + data.dad.place + "): " + data.dad.earth.title);
+  }
+  if (data.birth) {
+    html += renderLayerCard("3. Слой Воды: Место вашего рождения", data.birth.place, data.birth.water, false);
+    lines.push("• Вода рождения (" + data.birth.place + "): " + data.birth.water.title);
+  }
+  if (data.cur) {
+    html += renderLayerCard("4. Слой Воздуха: Место вашего жительства", data.cur.place, data.cur.air, true);
+    lines.push("• Воздух жизни (" + data.cur.place + "): " + data.cur.air.title);
+  }
+
+  if (data.synthesis) {
+    html += '<div class="card" style="background:var(--accent-soft); border-color:var(--accent);">' +
+      '<div class="step-title">✨ Объединённый синтез: Земля Рода и Пространство Жизни</div>' +
+      '<div style="font-size:0.95rem;">' + data.synthesis + '</div>' +
+    '</div>';
+    lines.push("Синтез: " + data.synthesis);
+  }
+
+  window.LAST_SUMMARY_TEXT = lines.join("\n");
+
+  var c = window.APP_CONFIG;
+  var t = TARIFFS[c.tariffKey] || TARIFFS.test;
+  var prof = getEffectiveProfile();
+  var avaSrc = getActiveAvatarSrc();
+
+  html += '<div class="card no-print" style="text-align:center;">' +
+    '<img id="specAvatarImg" class="spec-avatar" src="' + avaSrc + '" alt="Специалист">' +
+    '<div id="specTitleDisplay" style="font-size:1.1rem; font-weight:800; color:var(--text); margin-bottom:6px;">' + prof.name + (prof.role ? ' • ' + prof.role : '') + '</div>' +
+    '<div id="specGreetingDisplay" style="font-size:0.9rem; color:var(--muted); margin-bottom:14px;">' + prof.greeting + '</div>' +
+    '<button type="button" class="btn-main" id="bookBtn">Отправить мою карту пространства и записаться на разбор</button>' +
+    '<div style="font-size:0.78rem; color:var(--muted); margin-top:8px;">Итог вашей карты Семена Пространства автоматически скопируется и прикрепится к сообщению</div>';
+
+  html += '<div style="margin-top:16px; border-top:1px dashed var(--border); padding-top:12px;">' +
+    '<button type="button" class="season-btn" id="toggleLiveEditBtn" style="font-size:0.82rem;">✏️ Обновить мой профиль специалиста (ник, образование, приветствие)</button>' +
+    '<div id="liveEditBox" style="display:none; text-align:left; margin-top:12px; padding:14px; border-radius:14px; background:var(--bg); border:1px solid var(--border);">' +
+      '<div class="field-group"><label>Имя или Ник специалиста</label><input type="text" id="liveNameInput" value="' + prof.name.replace(/"/g, '&quot;') + '"></div>' +
+      '<div class="field-group"><label>Специализация / новое образование</label><input type="text" id="liveRoleInput" value="' + prof.role.replace(/"/g, '&quot;') + '"></div>' +
+      '<div class="field-group"><label>Ссылка для записи (Telegram / WhatsApp / сайт)</label><input type="text" id="liveContactInput" value="' + prof.contact.replace(/"/g, '&quot;') + '"></div>' +
+      '<div class="field-group"><label>Приветствие перед кнопкой</label><textarea id="liveGreetingInput" rows="2">' + prof.greeting + '</textarea></div>';
+
+  if (t.canEditAvatar) {
+    html += '<div class="field-group"><label>Тариф «Люкс»: загрузить или заменить своё фото</label>' +
+      '<label style="display:inline-block; padding:8px 14px; border-radius:10px; background:var(--accent-soft); color:var(--accent); font-size:0.82rem; font-weight:700; cursor:pointer; margin:0;">' +
+        '📷 Выбрать фото<input type="file" id="luxClientPhotoInput" accept="image/*" style="display:none;">' +
+      '</label></div>';
+  }
+
+  if (t.lux) {
+    var luxBgHtml = '<div class="bg-btn" data-bg="none" style="background:#faf2f8;">Без фона</div>';
+    for (var bKey in LUX_BACKGROUNDS) {
+      if (bKey !== "none") {
+        luxBgHtml += '<div class="bg-btn" data-bg="' + bKey + '" style="background:' + LUX_BACKGROUNDS[bKey].preview + ';">' + LUX_BACKGROUNDS[bKey].name + '</div>';
+      }
+    }
+    html += '<div class="field-group"><label>Тариф «Люкс»: выбрать фон страницы</label><div class="bg-grid" id="clientLuxBgGrid">' + luxBgHtml + '</div></div>';
+  }
+
+  html += '<button type="button" class="btn-main" id="saveLiveProfileBtn" style="padding:11px; font-size:0.9rem;">💾 Сохранить изменения профиля</button>' +
+    '</div></div></div>';
+
+  var resEl = document.getElementById("resultSection");
+  resEl.innerHTML = html;
+  bindLiveProfileHandlers();
+  resEl.scrollIntoView({ behavior: "smooth" });
+}
+
+
+function bindLiveProfileHandlers() {
+  var toggleBtn = document.getElementById("toggleLiveEditBtn");
+  var editBox = document.getElementById("liveEditBox");
+  if (toggleBtn && editBox) {
+    toggleBtn.addEventListener("click", function() {
+      editBox.style.display = (editBox.style.display === "none") ? "block" : "none";
+    });
+  }
+
+  var inp = document.getElementById("luxClientPhotoInput");
+  if (inp) {
+    inp.addEventListener("change", function(ev) {
+      var file = ev.target.files[0];
+      if (!file) return;
+      compressImage(file, function(compressedDataUrl) {
+        window.APP_CONFIG.uploadedAvatarData = compressedDataUrl;
+        try { localStorage.setItem("semena_lux_custom_ava", compressedDataUrl); } catch (e) {}
+        var imgEl = document.getElementById("specAvatarImg");
+        if (imgEl) imgEl.src = compressedDataUrl;
+      });
+    });
+  }
+
+  var bgGrid = document.getElementById("clientLuxBgGrid");
+  if (bgGrid) {
+    var btns = bgGrid.querySelectorAll(".bg-btn");
+    for (var i = 0; i < btns.length; i++) {
+      btns[i].classList.toggle("selected", btns[i].getAttribute("data-bg") === window.APP_CONFIG.luxBgStyle);
+    }
+    bgGrid.addEventListener("click", function(ev) {
+      var btn = ev.target.closest(".bg-btn");
+      if (!btn) return;
+      var styleKey = btn.getAttribute("data-bg");
+      applyLuxBg(styleKey);
+      try { localStorage.setItem("semena_lux_custom_bg", styleKey); } catch (e) {}
+      for (var j = 0; j < btns.length; j++) {
+        btns[j].classList.toggle("selected", btns[j].getAttribute("data-bg") === styleKey);
+      }
+    });
+  }
+
+  var saveBtn = document.getElementById("saveLiveProfileBtn");
+  if (saveBtn) {
+    saveBtn.addEventListener("click", function() {
+      var updated = {
+        name: document.getElementById("liveNameInput").value.trim(),
+        role: document.getElementById("liveRoleInput").value.trim(),
+        contact: document.getElementById("liveContactInput").value.trim(),
+        greeting: document.getElementById("liveGreetingInput").value.trim()
+      };
+      try { localStorage.setItem("semena_live_profile", JSON.stringify(updated)); } catch (e) {}
+      var titleEl = document.getElementById("specTitleDisplay");
+      if (titleEl) titleEl.textContent = updated.name + (updated.role ? " • " + updated.role : "");
+      var greetEl = document.getElementById("specGreetingDisplay");
+      if (greetEl) greetEl.textContent = updated.greeting;
+      updateHeaderInfo();
+      if (editBox) editBox.style.display = "none";
+      alert("Ваш профиль специалиста обновлён!");
+    });
+  }
+
+  var bookBtn = document.getElementById("bookBtn");
+  if (bookBtn) {
+    bookBtn.addEventListener("click", function() {
+      if (navigator.clipboard && window.LAST_SUMMARY_TEXT) {
+        navigator.clipboard.writeText(window.LAST_SUMMARY_TEXT).catch(function() {});
+      }
+      var prof = getEffectiveProfile();
+      var link = (prof.contact || "").trim();
+      if (link && (link.indexOf("http://") === 0 || link.indexOf("https://") === 0)) {
+        window.open(link, "_blank");
+      } else if (link) {
+        alert("Ваша карта скопирована! Свяжитесь со специалистом: " + link);
+      } else {
+        alert("Ваша карта Семена Пространства скопирована в буфер обмена!");
+      }
+    });
+  }
+}
+
+function applyLuxBg(styleKey) {
+  window.APP_CONFIG.luxBgStyle = styleKey || "none";
+  var bgObj = LUX_BACKGROUNDS[styleKey] || LUX_BACKGROUNDS.none;
+  document.body.style.backgroundImage = bgObj.css;
+}
+
+function updateHeaderInfo() {
+  var c = window.APP_CONFIG;
+  var t = TARIFFS[c.tariffKey] || TARIFFS.test;
+  var prof = getEffectiveProfile();
+  var condEl = document.getElementById("headerConductor");
+  if (condEl) {
+    condEl.textContent = prof.name ? ("Проводник: " + prof.name + (prof.role ? " • " + prof.role : "")) : "";
+  }
+  var pill = document.getElementById("headerTariffPill");
+  if (pill) {
+    if (t.limit === Infinity) {
+      pill.style.display = "none";
+    } else {
+      var left = Math.max(0, t.limit - getUsedCount());
+      pill.style.display = "inline-block";
+      pill.textContent = "Тариф «" + t.name + "» • Осталось расчётов: " + left + " из " + t.limit;
+    }
+  }
+}
+
+function showLimitReached() {
+  var c = window.APP_CONFIG;
+  var t = TARIFFS[c.tariffKey] || TARIFFS.test;
+  var qLink = (c.queenUrl || "").trim() || "https://t.me";
+  document.getElementById("limitSection").innerHTML =
+    '<div class="card" style="text-align:center; border-color:var(--accent);">' +
+      '<div class="step-title">Лимит расчётов по тарифу «' + t.name + '» завершён</div>' +
+      '<div style="font-size:0.92rem; color:var(--muted); margin-bottom:14px;">Вы использовали все доступные расчёты (' + t.limit + ' из ' + t.limit + '). Чтобы продлить доступ или перейти на безлимитный тариф, напишите автору системы:</div>' +
+      '<a href="' + qLink + '" target="_blank" style="display:block; text-decoration:none; padding:14px; border-radius:14px; background:var(--accent); color:#fff; font-weight:700;">Написать «Королеве Алхимии» для продления</a>' +
+    '</div>';
+}
+
+document.getElementById("calcBtn").addEventListener("click", function() {
+  var t = TARIFFS[window.APP_CONFIG.tariffKey] || TARIFFS.test;
+  var used = getUsedCount();
+  if (used >= t.limit) {
+    showLimitReached();
+    return;
+  }
+  var data = buildAlchemyResult();
+  if (!data) return;
+
+  var k = "semena_client_used_" + (window.APP_CONFIG.tariffKey || "test");
+  try { localStorage.setItem(k, String(used + 1)); } catch (e) {}
+  updateHeaderInfo();
+  renderResultView(data);
+});
+</script>
+
+
+
+<script>
+function buildBuyerHtml() {
+  var cfg = {
+    isClientMode: true,
+    tariffKey: window.APP_CONFIG.tariffKey,
+    masterName: window.APP_CONFIG.masterName,
+    masterRole: window.APP_CONFIG.masterRole,
+    masterContact: window.APP_CONFIG.masterContact,
+    masterGreeting: window.APP_CONFIG.masterGreeting,
+    queenUrl: window.APP_CONFIG.queenUrl,
+    luxBgStyle: window.APP_CONFIG.luxBgStyle,
+    uploadedAvatarData: window.APP_CONFIG.uploadedAvatarData
+  };
+  var docClone = document.documentElement.cloneNode(true);
+  var res = docClone.querySelector("#resultSection"); if (res) res.innerHTML = "";
+  var lim = docClone.querySelector("#limitSection"); if (lim) lim.innerHTML = "";
+  var mst = docClone.querySelector("#masterSection"); if (mst) mst.innerHTML = "";
+  var deco = docClone.querySelector("#luxDecoLayer"); if (deco) deco.remove();
+  var cfgScript = docClone.querySelector("#appConfigScript");
+  if (cfgScript) cfgScript.textContent = "window.APP_CONFIG = " + JSON.stringify(cfg) + ";";
+  return "<!DOCTYPE html>\n" + docClone.outerHTML;
+}
+
+(function initMasterPanel() {
+  var savedBg = null;
+  try { savedBg = localStorage.getItem("semena_lux_custom_bg"); } catch (e) {}
+  var tInit = TARIFFS[window.APP_CONFIG.tariffKey] || TARIFFS.test;
+  applyLuxBg((tInit.lux && savedBg) ? savedBg : window.APP_CONFIG.luxBgStyle);
+  updateHeaderInfo();
+  renderLuxDecorations();
+  var sec = document.getElementById("masterSection");
+  if (window.APP_CONFIG.isClientMode) return;
+
+  var c = window.APP_CONFIG;
+  var bgButtonsHtml = '<div class="bg-btn" data-bg="none" style="background:#faf2f8;">Без фона</div>';
+  for (var key in LUX_BACKGROUNDS) {
+    if (key !== "none") {
+      bgButtonsHtml += '<div class="bg-btn" data-bg="' + key + '" style="background:' + LUX_BACKGROUNDS[key].preview + ';">' + LUX_BACKGROUNDS[key].name + '</div>';
+    }
+  }
+
+  sec.innerHTML = '<section class="card" style="border-style:dashed;">' +
+    '<div class="step-title">Мастер-панель • Настройка тарифа и специалиста</div>' +
+    '<div class="field-group"><label>1. Тариф покупателя</label><select id="cfgTariff">' +
+      '<option value="test">Тест — 15 расчётов</option>' +
+      '<option value="econom">Эконом — 50 расчётов</option>' +
+      '<option value="promo">Раскрутка — 100 расчётов</option>' +
+      '<option value="profi">Профи — Безлимит ∞</option>' +
+      '<option value="lux_trial">Люкс Проба — 5 расчётов + 8 фонов и декорации</option>' +
+      '<option value="lux">Люкс — Безлимит ∞ + 8 фонов, декорации и загрузка/смена своего фото</option>' +
+    '</select></div>' +
+    '<div class="field-group"><label>2. Выбор из 8 Люкс-фонов (нажмите на любой квадратик — фон переключится сразу)</label>' +
+      '<div class="bg-grid" id="luxBgGrid">' + bgButtonsHtml + '</div>' +
+    '</div>' +
+    '<div class="field-group"><label>3. Фото специалиста (загрузить или заменить снимок)</label>' +
+      '<div style="display:flex; align-items:center; gap:12px;">' +
+        '<img id="masterPreviewAva" src="' + getActiveAvatarSrc() + '" style="width:62px; height:62px; border-radius:50%; object-fit:cover; border:2px solid var(--accent); flex-shrink:0;">' +
+        '<input type="file" id="cfgPhotoFile" accept="image/*">' +
+      '</div>' +
+    '</div>' +
+    '<div class="field-group"><label>4. Имя специалиста</label><input type="text" id="cfgName" value="' + c.masterName + '"></div>' +
+    '<div class="field-group"><label>5. Специализация / подпись</label><input type="text" id="cfgRole" value="' + c.masterRole + '"></div>' +
+    '<div class="field-group"><label>6. Ссылка для записи (Telegram / WhatsApp / сайт)</label><input type="text" id="cfgContact" value="' + c.masterContact + '"></div>' +
+    '<div class="field-group"><label>7. Приветствие специалиста перед кнопкой</label><textarea id="cfgGreeting" rows="2">' + c.masterGreeting + '</textarea></div>' +
+    '<div class="field-group"><label>8. Ваша ссылка «Королева Алхимии» для продления лимита</label><input type="text" id="cfgQueenUrl" value="' + c.queenUrl + '"></div>' +
+    '<div style="margin-bottom:12px;"><button type="button" class="season-btn" id="resetCntBtn">Сбросить тестовый счётчик</button></div>' +
+    '<button type="button" class="btn-main" id="exportBuyerBtn">⬇ Выпустить файл для покупателя (.html)</button>' +
+    '<button type="button" class="btn-outline" id="copyCodeBtn" style="margin-top:10px; margin-bottom:0;">📋 Скопировать готовый код тарифа</button>' +
+  '</section>';
+
+
+
+  document.getElementById("cfgTariff").value = c.tariffKey;
+
+  document.getElementById("cfgPhotoFile").addEventListener("change", function(ev) {
+    var file = ev.target.files[0];
+    if (!file) return;
+    compressImage(file, function(compressedDataUrl) {
+      window.APP_CONFIG.uploadedAvatarData = compressedDataUrl;
+      document.getElementById("masterPreviewAva").src = compressedDataUrl;
+      var resAva = document.getElementById("specAvatarImg");
+      if (resAva) resAva.src = compressedDataUrl;
+    });
+  });
+
+  document.getElementById("luxBgGrid").addEventListener("click", function(ev) {
+    var btn = ev.target.closest(".bg-btn");
+    if (!btn) return;
+    var isLux = TARIFFS[window.APP_CONFIG.tariffKey].lux;
+    if (!isLux) {
+      alert("Смена 8 дизайнерских фонов доступна на тарифах «Люкс Проба» и «Люкс».");
+      return;
+    }
+    window.APP_CONFIG.luxBgStyle = btn.getAttribute("data-bg");
+    syncMaster();
+  });
+
+  function syncMaster() {
+    window.APP_CONFIG.tariffKey = document.getElementById("cfgTariff").value;
+    window.APP_CONFIG.masterName = document.getElementById("cfgName").value;
+    window.APP_CONFIG.masterRole = document.getElementById("cfgRole").value;
+    window.APP_CONFIG.masterContact = document.getElementById("cfgContact").value;
+    window.APP_CONFIG.masterGreeting = document.getElementById("cfgGreeting").value;
+    window.APP_CONFIG.queenUrl = document.getElementById("cfgQueenUrl").value;
+    var isLux = TARIFFS[window.APP_CONFIG.tariffKey].lux;
+    if (!isLux) window.APP_CONFIG.luxBgStyle = "none";
+    applyLuxBg(window.APP_CONFIG.luxBgStyle);
+
+    var btns = document.querySelectorAll(".bg-btn");
+    for (var s = 0; s < btns.length; s++) {
+      btns[s].classList.toggle("selected", btns[s].getAttribute("data-bg") === window.APP_CONFIG.luxBgStyle);
+      btns[s].style.opacity = isLux ? "1" : "0.4";
+    }
+    updateHeaderInfo();
+    renderLuxDecorations();
+  }
+
+  ["cfgTariff", "cfgName", "cfgRole", "cfgContact", "cfgGreeting", "cfgQueenUrl"].forEach(function(id) {
+    document.getElementById(id).addEventListener("input", syncMaster);
+    document.getElementById(id).addEventListener("change", syncMaster);
+  });
+  syncMaster();
+
+  document.getElementById("resetCntBtn").addEventListener("click", function() {
+    Object.keys(TARIFFS).forEach(function(tk) { localStorage.removeItem("semena_client_used_" + tk); });
+    localStorage.removeItem("semena_client_used");
+    localStorage.removeItem("semena_live_profile");
+    localStorage.removeItem("semena_lux_custom_ava");
+    localStorage.removeItem("semena_lux_custom_bg");
+    document.getElementById("limitSection").innerHTML = "";
+    updateHeaderInfo();
+    alert("Счётчик расчётов и тестовые настройки профиля обнулены.");
+  });
+
+  document.getElementById("exportBuyerBtn").addEventListener("click", function() {
+    syncMaster();
+    var html = buildBuyerHtml();
+    var blob = new Blob([html], { type: "text/html;charset=utf-8" });
+    var link = document.createElement("a");
+    link.href = URL.createObjectURL(blob);
+    link.download = "semena_prostranstva_" + window.APP_CONFIG.tariffKey + ".html";
+    document.body.appendChild(link);
+    link.click();
+    document.body.removeChild(link);
+  });
+
+  document.getElementById("copyCodeBtn").addEventListener("click", function() {
+    syncMaster();
+    var html = buildBuyerHtml();
+    if (navigator.clipboard) {
+      navigator.clipboard.writeText(html).then(function() {
+        alert("Готовый HTML-код покупателя скопирован в буфер обмена!");
+      });
+    }
+  });
+})();
+</script>
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+  
+
+
+
+
+
+</body></html>
