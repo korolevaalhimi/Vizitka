@@ -1,0 +1,983 @@
+<!DOCTYPE html>
+<html lang="ru" style="--bg: #faf2f8; --card: rgba(255,255,255,0.96); --text: #361d38; --muted: #734c75; --accent: #9b4dca; --accent-soft: #f2dff7; --border: #e0c1e8;"><head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Королева Алхимии | Пространство Внутренних Фигур PRO</title>
+<style>
+  :root {
+    --bg: #faf2f8;
+    --card: rgba(255, 255, 255, 0.96);
+    --text: #361d38;
+    --muted: #734c75;
+    --accent: #9b4dca;
+    --accent-soft: #f2dff7;
+    --border: #e0c1e8;
+  }
+  * { box-sizing: border-box; margin: 0; padding: 0; }
+  body {
+    font-family: -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, sans-serif;
+    background-color: var(--bg);
+    background-attachment: fixed;
+    background-size: cover;
+    background-position: center;
+    color: var(--text);
+    line-height: 1.55;
+    padding: 16px 12px 60px;
+    min-height: 100vh;
+  }
+  .container { max-width: 820px; margin: 0 auto; position: relative; z-index: 2; }
+  header { text-align: center; margin-bottom: 16px; }
+  .top-tag { font-size: 0.75rem; font-weight: 700; letter-spacing: 1px; text-transform: uppercase; color: var(--accent); }
+  .brand-title { font-size: 1.65rem; font-weight: 800; color: var(--text); margin: 4px 0; }
+  .brand-sub { font-size: 0.9rem; color: var(--muted); }
+  .status-badge {
+    display: inline-block; margin-top: 8px; padding: 3px 12px; border-radius: 12px;
+    font-size: 0.78rem; font-weight: 700; background: var(--accent); color: #ffffff;
+  }
+  .conductor-line { font-size: 0.92rem; font-weight: 700; color: var(--text); margin-top: 6px; }
+  .tariff-pill {
+    display: inline-block; margin-top: 6px; padding: 4px 14px; border-radius: 20px;
+    font-size: 0.8rem; font-weight: 600; background: var(--accent-soft); color: var(--accent);
+    border: 1px solid var(--border);
+  }
+  .card {
+    background: var(--card); border: 1.5px solid var(--border);
+    border-radius: 18px; padding: 18px; margin-bottom: 14px;
+    box-shadow: 0 8px 24px rgba(0, 0, 0, 0.06);
+  }
+  .step-title { font-size: 1.04rem; font-weight: 800; color: var(--text); margin-bottom: 8px; }
+  .card-lead { text-align: center; font-size: 0.88rem; color: var(--muted); margin-bottom: 10px; }
+  .hero-benefits {
+    display: grid; grid-template-columns: repeat(3, 1fr); gap: 8px; margin-top: 10px;
+  }
+  .hero-item {
+    background: var(--accent-soft); border-radius: 12px; padding: 10px 8px;
+    text-align: center; font-size: 0.8rem; font-weight: 600; color: var(--text);
+  }
+  .season-grid { display: grid; grid-template-columns: 1fr 1fr; gap: 8px; }
+  .season-btn {
+    border: 1.5px solid var(--border); background: #ffffff; color: var(--text);
+    padding: 8px 10px; border-radius: 12px; font-size: 0.86rem; font-weight: 600; cursor: pointer;
+  }
+  .season-btn.full { grid-column: 1 / -1; }
+  .season-btn.active { background: var(--accent); color: #ffffff; border-color: var(--accent); }
+  .limit-grid, .traffic-grid, .recog-grid { display: grid; grid-template-columns: repeat(3, 1fr); gap: 8px; margin: 8px 0 12px; }
+  .limit-btn, .recog-btn {
+    border: 1.5px solid var(--border); background: #ffffff; color: var(--text);
+    padding: 9px 6px; border-radius: 12px; font-size: 0.83rem; font-weight: 700; cursor: pointer; text-align: center;
+  }
+  .limit-btn.active, .recog-btn.active { background: var(--accent); color: #ffffff; border-color: var(--accent); }
+  .traffic-btn {
+    border: 2px solid var(--border); background: #ffffff; color: var(--text);
+    padding: 9px 6px; border-radius: 12px; font-size: 0.83rem; font-weight: 700; cursor: pointer; text-align: center;
+  }
+  .traffic-btn.t-like.active { background: #dcfce7; border-color: #16a34a; color: #14532d; }
+  .traffic-btn.t-dislike.active { background: #fee2e2; border-color: #dc2626; color: #7f1d1d; }
+  .traffic-btn.t-neutral.active { background: #fef9c3; border-color: #ca8a04; color: #713f12; }
+  .cat-grid { display: flex; flex-wrap: wrap; gap: 6px; margin-bottom: 10px; }
+  .cat-btn {
+    border: 1.5px solid var(--border); background: #ffffff; color: var(--text);
+    padding: 6px 12px; border-radius: 18px; font-size: 0.82rem; font-weight: 600; cursor: pointer;
+  }
+  .cat-btn.active { background: var(--accent); color: #ffffff; border-color: var(--accent); }
+  .tags-wrap {
+    display: flex; flex-wrap: wrap; gap: 5px; max-height: 175px; overflow-y: auto;
+    padding: 8px; border-radius: 12px; background: #ffffff; border: 1.5px solid var(--border); margin-bottom: 10px;
+  }
+  .role-tag {
+    border: 1px solid var(--border); background: var(--bg); color: var(--text);
+    padding: 4px 9px; border-radius: 14px; font-size: 0.77rem; font-weight: 600; cursor: pointer;
+  }
+  .role-tag.active { background: var(--accent); color: #ffffff; border-color: var(--accent); }
+  .field-group { margin-bottom: 12px; }
+  label { display: block; font-size: 0.85rem; font-weight: 600; margin-bottom: 4px; color: var(--text); }
+  input, select, textarea {
+    width: 100%; padding: 10px 12px; border: 1.5px solid var(--border);
+    border-radius: 12px; font-size: 0.94rem; background: #ffffff; color: var(--text); font-family: inherit;
+  }
+  .btn-main {
+    width: 100%; padding: 14px; margin-top: 6px; border: none; border-radius: 14px;
+    background: var(--accent); color: #ffffff; font-size: 0.98rem; font-weight: 700; cursor: pointer;
+  }
+  .btn-outline {
+    width: 100%; padding: 12px; margin-bottom: 8px; border: 1.5px solid var(--accent);
+    border-radius: 14px; background: #ffffff; color: var(--accent);
+    font-size: 0.9rem; font-weight: 700; cursor: pointer;
+  }
+  .board-wrap { overflow-x: auto; padding: 6px 0; }
+  .field-grid {
+    display: grid; grid-template-columns: repeat(8, 1fr); gap: 4px;
+    background: var(--accent-soft); padding: 8px; border-radius: 14px; border: 1.5px solid var(--border);
+  }
+  .cell {
+    aspect-ratio: 1 / 1; min-height: 40px; border: 1px solid var(--border); border-radius: 9px;
+    background: #ffffff; cursor: pointer; position: relative;
+    display: flex; flex-direction: column; align-items: center; justify-content: center;
+    padding: 2px; transition: transform 0.12s, background-color 0.2s;
+  }
+  .cell.master-dark { background: #ebd5f2; }
+  .cell.zone-highlight { background: #fef3c7 !important; border-color: #f59e0b; }
+  .cell.selected-cell { outline: 2.5px solid #d97706; z-index: 2; }
+  .cell.found-seat { border: 2.5px solid #16a34a; background: #dcfce7 !important; }
+  .cell-num { position: absolute; top: 2px; left: 3px; font-size: 0.55rem; color: var(--muted); font-weight: 600; }
+  .cell-tag { position: absolute; bottom: 1px; right: 2px; font-size: 0.52rem; font-weight: 800; color: var(--text); }
+  .phrase-box {
+    padding: 12px 14px; border-radius: 12px; background: var(--accent-soft);
+    border-left: 4px solid var(--accent); font-size: 0.9rem; margin: 10px 0;
+  }
+  .spec-avatar {
+    width: 96px; height: 96px; border-radius: 50%; object-fit: cover;
+    border: 3px solid var(--accent); margin: 0 auto 10px; display: block; background: var(--accent-soft);
+  }
+  .bg-grid { display: grid; grid-template-columns: repeat(4, 1fr); gap: 8px; margin-top: 8px; }
+  .bg-btn {
+    height: 52px; border-radius: 12px; border: 2px solid var(--border); cursor: pointer;
+    font-size: 0.68rem; font-weight: 700; color: #2b192e; padding: 4px;
+    display: flex; align-items: flex-end; justify-content: center; text-align: center; line-height: 1.1;
+  }
+  .bg-btn.selected { border-color: var(--accent); box-shadow: 0 0 0 2.5px var(--accent); }
+  footer { text-align: center; font-size: 0.78rem; color: var(--muted); margin-top: 18px; }
+  @media print {
+    #seasonCard, #heroCard, #setupCard, #controlsCard, #masterSection, .no-print { display: none !important; }
+    body { background: #ffffff !important; background-image: none !important; color: #111111 !important; padding: 0; }
+    .card { box-shadow: none; border: 1px solid #cccccc; break-inside: avoid; }
+  }
+</style>
+<script>window.FORCED_CLIENT_CFG = {"masterMode":false,"tariffName":"🌟 Именной подарок от Империи «Королева Алхимии» (10 расст.)","maxUses":10,"specName":"Бельгур Анжелина","specTitle":"Расстановщик,Регресолог,Алхимик,Энергопрактик","specAbout":"Персональное подарочное пространство внутренних фигур • Авторская система «Королева Алхимии».","specPhone":"+79859392648","specTg":"@koroleva_alhimii","specWeb":"https://t.me/+oqvzfRmc2ydmOGEy","specService1":"Индивидуальная расстановка по запросу 5000","specService2":"Глубокое сопровождение и гармонизация системы","bgIndex":0,"avatarData":""};</script>
+</head>
+
+
+
+<body style="background-image: none;">
+<div class="container">
+  <header>
+    <div class="top-tag">Империя знаний «Королева Алхимии» • Континент Системного Поля</div>
+    <div class="brand-title">Пространство Внутренних Фигур</div>
+    <div class="brand-sub">Поиск своего истинного места, диалог геометрических форм и обмен своего и чужого</div>
+    <div class="status-badge">Проводник энергий мироздания</div>
+    <div class="conductor-line" id="headerConductor">Проводник поля: Анна Соколова</div>
+    <div class="tariff-pill" id="headerTariffPill" style="display: inline-block;">Режим Мастера • Настройка и выпуск</div>
+  </header>
+
+  <section class="card" id="heroCard">
+    <div class="step-title" style="text-align:center;">✨ Живое поле 64 состояний для ясности и внутренней опоры</div>
+    <p style="font-size:0.88rem; color:var(--muted); text-align:center;">
+      Увидьте со стороны скрытую динамику вашего запроса, отделите свои истинные чувства от чужих ожиданий и верните себе ресурс.
+    </p>
+    <div class="hero-benefits">
+      <div class="hero-item">🧭 Поиск своей истинной точки</div>
+      <div class="hero-item">🔷 Язык форм и телесный отклик</div>
+      <div class="hero-item">📜 Личный протокол в PDF</div>
+    </div>
+  </section>
+
+  <section class="card" id="seasonCard">
+    <div class="card-lead">🎨 Выберите атмосферу и цветовую гамму под своё настроение:</div>
+    <div class="season-grid" id="seasonBar">
+      <button type="button" class="season-btn" data-season="spring">🌱 Весна</button>
+      <button type="button" class="season-btn" data-season="winter">❄ Зима</button>
+      <button type="button" class="season-btn" data-season="summer">☀ Лето</button>
+      <button type="button" class="season-btn" data-season="autumn">🍂 Осень</button>
+      <button type="button" class="season-btn full active" data-season="holidays">✨ Сезон праздников</button>
+    </div>
+  </section>
+
+  <section class="card" id="setupCard">
+    <div class="step-title">Шаг 1. Сфера и суть вашего запроса</div>
+    <div class="field-group">
+      <label>Как к вам обращаться в этой расстановке? (имя или образ):</label>
+      <input type="text" id="clientCustomName" placeholder="Например: Елена, Путник или Ищущая...">
+    </div>
+
+    <label>Выберите ваш символ-аватар в этом пространстве:</label>
+    <div class="cat-grid" id="clientAvatarBar" style="margin-bottom:12px;">
+      <button type="button" class="cat-btn active" data-cavatar="👑 Королева">👑 Королева</button>
+      <button type="button" class="cat-btn" data-cavatar="🦋 Бабочка">🦋 Бабочка</button>
+      <button type="button" class="cat-btn" data-cavatar="🪷 Лотос">🪷 Лотос</button>
+      <button type="button" class="cat-btn" data-cavatar="🦅 Сокол">🦅 Сокол</button>
+      <button type="button" class="cat-btn" data-cavatar="🦁 Лев">🦁 Лев</button>
+      <button type="button" class="cat-btn" data-cavatar="✨ Звезда">✨ Звезда</button>
+    </div>
+
+    <label>Укажите ваш пол (для точной настройки фигур):</label>
+    <div class="season-grid" id="genderBar" style="margin-bottom:12px;">
+      <button type="button" class="season-btn active" data-gender="female">👩 Женщина</button>
+      <button type="button" class="season-btn" data-gender="male">👨 Мужчина</button>
+    </div>
+
+    <label>Выберите тему расстановки:</label>
+    <div class="cat-grid" id="catBar">
+      <button type="button" class="cat-btn active" data-cat="Здоровье">🌿 Здоровье</button>
+      <button type="button" class="cat-btn" data-cat="Отношения">💞 Отношения</button>
+      <button type="button" class="cat-btn" data-cat="Деньги">✨ Деньги</button>
+      <button type="button" class="cat-btn" data-cat="Реализация">🚀 Реализация</button>
+      <button type="button" class="cat-btn" data-cat="Желания">🌟 Желания</button>
+      <button type="button" class="cat-btn" data-cat="Качества">💎 Качества</button>
+      <button type="button" class="cat-btn" data-cat="Чувства">💧 Чувства</button>
+      <button type="button" class="cat-btn" data-cat="Самопознание">🔮 Самопознание</button>
+    </div>
+
+    <label>Для кого вы делаете этот запрос?</label>
+    <div class="season-grid" id="targetBar" style="margin-bottom:12px;">
+      <button type="button" class="season-btn active" data-target="Для себя">👤 Для себя</button>
+      <button type="button" class="season-btn" data-target="Для близких / команды">👨‍👩‍👧 Для близких / команды</button>
+    </div>
+
+    <label>Соберите формулу вашего намерения:</label>
+    <div style="display:grid; grid-template-columns:1fr 1fr; gap:8px; margin-bottom:12px;">
+      <select id="intentAction">
+        <option value="Я намерен(а) сделать...">Я намерен(а) сделать...</option>
+        <option value="Я намерен(а) совершить...">Я намерен(а) совершить...</option>
+      </select>
+      <select id="intentGoal">
+        <option value="чтобы разобраться">...чтобы разобраться</option>
+        <option value="чтобы получить">...чтобы получить</option>
+        <option value="чтобы освободиться">...чтобы освободиться</option>
+      </select>
+    </div>
+
+    <div class="field-group">
+      <label>Опишите ваш запрос или симптом в рамках выбранной темы:</label>
+      <textarea id="clientIssue" rows="2" placeholder="Например: Хочу обрести ясность и внутреннюю опору..."></textarea>
+    </div>
+
+    <label>Выберите глубину расстановки (количество шагов):</label>
+    <div class="limit-grid" id="limitBar">
+      <button type="button" class="limit-btn active" data-limit="6">6 шагов<br><span style="font-size:0.72rem;font-weight:500;">Ресурс</span></button>
+      <button type="button" class="limit-btn" data-limit="15">15 шагов<br><span style="font-size:0.72rem;font-weight:500;">Контакт с собой</span></button>
+      <button type="button" class="limit-btn" data-limit="22">22 шага<br><span style="font-size:0.72rem;font-weight:500;">Осознанность</span></button>
+    </div>
+
+    <label>Какой формат работы со специалистом вам откликается?</label>
+    <div class="season-grid" id="formatBar" style="margin-bottom:14px;">
+      <button type="button" class="season-btn format-btn active" data-format="Индивидуальная терапия">👤 Индивидуальная терапия</button>
+      <button type="button" class="season-btn format-btn" data-format="Групповая работа">👥 Групповая работа</button>
+    </div>
+
+    <div style="padding:12px 14px; border-radius:12px; background:var(--accent-soft); margin-bottom:12px;">
+      <div style="font-weight:700; font-size:0.92rem; margin-bottom:4px;">Шаг 2. Сонастройка и самостоятельный поиск Истинного места</div>
+      <div style="font-size:0.86rem; color:var(--text);">
+        Закройте глаза на несколько секунд, почувствуйте линии своего Отца и своей Матери и свою Душу, которая выбрала это земное воплощение. Сейчас вы откроете поле и попробуете сами почувствовать и найти свою истинную точку на нём.
+      </div>
+    </div>
+
+    <button type="button" class="btn-main" id="startBtn">Войти в пространство и открыть поле</button>
+  </section>
+
+  <div id="dynamicArea"></div>
+  <div id="masterAlwaysArea"></div>
+
+  <footer>Авторская система «Королева Алхимии» • Пространство Внутренних Фигур • Все права защищены</footer>
+</div>
+
+
+<script>
+const DEFAULT_CFG = {
+  masterMode: true,
+  tariffName: "Режим Мастера (Полный доступ)",
+  maxUses: 999,
+  specName: "Анна Соколова",
+  specTitle: "Расстановщик, родолог",
+  specAbout: "Работаю с глубинной памятью рода, внутренними частями личности и восстановлением баланса энергии в системе.",
+  specPhone: "+7 (900) 000-00-00",
+  specTg: "@anna_field",
+  specWeb: "https://example.com",
+  specService1: "Индивидуальная диагностика и расстановка по вашему запросу — 5 000 ₽",
+  specService2: "Глубокое сопровождение и трансформация родового сценария — 12 000 ₽",
+  bgIndex: 0,
+  avatarData: ""
+};
+
+let CFG = Object.assign({}, DEFAULT_CFG);
+try {
+  const savedCfg = localStorage.getItem("queen_alchemy_pro_cfg");
+  if (savedCfg) CFG = Object.assign({}, DEFAULT_CFG, JSON.parse(savedCfg));
+} catch(e) {}
+
+if (window.FORCED_CLIENT_CFG) {
+  CFG = Object.assign({}, DEFAULT_CFG, window.FORCED_CLIENT_CFG, { masterMode: false });
+}
+
+const DEFAULT_AVATAR = "data:image/svg+xml;utf8," + encodeURIComponent('<svg xmlns="http://w3.org" viewBox="0 0 100 100"><circle cx="50" cy="50" r="50" fill="#e9d5ff"/><circle cx="50" cy="38" r="18" fill="#9b4dca"/><path d="M22 86 C22 66 78 66 78 86 Z" fill="#9b4dca"/></svg>');
+
+const SEASONS = {
+  holidays: { bg:"#faf2f8", card:"rgba(255,255,255,0.96)", text:"#361d38", muted:"#734c75", accent:"#9b4dca", soft:"#f2dff7", border:"#e0c1e8" },
+  spring:   { bg:"#f2faf5", card:"rgba(255,255,255,0.96)", text:"#183624", muted:"#4a7058", accent:"#2e9e5b", soft:"#dcf5e6", border:"#b8e6ca" },
+  winter:   { bg:"#f0f7fc", card:"rgba(255,255,255,0.96)", text:"#152c42", muted:"#496b8a", accent:"#2b7de9", soft:"#dcebfa", border:"#b5d4f2" },
+  summer:   { bg:"#fffbeb", card:"rgba(255,255,255,0.96)", text:"#422b08", muted:"#7d5c24", accent:"#d97706", soft:"#fef3c7", border:"#fcd34d" },
+  autumn:   { bg:"#fdf4ef", card:"rgba(255,255,255,0.96)", text:"#401e12", muted:"#7a4938", accent:"#c2410c", soft:"#ffedd5", border:"#fdba74" }
+};
+
+function applySeason(key) {
+  const s = SEASONS[key] || SEASONS.holidays;
+  const r = document.documentElement.style;
+  r.setProperty("--bg", s.bg);
+  r.setProperty("--card", s.card);
+  r.setProperty("--text", s.text);
+  r.setProperty("--muted", s.muted);
+  r.setProperty("--accent", s.accent);
+  r.setProperty("--accent-soft", s.soft);
+  r.setProperty("--border", s.border);
+}
+
+const LUX_BACKGROUNDS = [
+  { name: "Без фона (сезон)", css: "none" },
+  { name: "Розовый кварц", css: "linear-gradient(135deg, #fdf2f8 0%, #f5d0fe 50%, #e9d5ff 100%)" },
+  { name: "Лунное серебро", css: "linear-gradient(135deg, #f8fafc 0%, #e2e8f0 50%, #cbd5e1 100%)" },
+  { name: "Золотой рассвет", css: "linear-gradient(135deg, #fffbeb 0%, #fef3c7 50%, #fde68a 100%)" },
+  { name: "Изумрудный лес", css: "linear-gradient(135deg, #ecfdf5 0%, #d1fae5 50%, #a7f3d0 100%)" },
+  { name: "Лавандовый туман", css: "linear-gradient(135deg, #f5f3ff 0%, #ede9fe 50%, #ddd6fe 100%)" },
+  { name: "Небесный шёлк", css: "linear-gradient(135deg, #f0f9ff 0%, #e0f2fe 50%, #bae6fd 100%)" },
+  { name: "Персиковый бархат", css: "linear-gradient(135deg, #fff7ed 0%, #ffedd5 50%, #fed7aa 100%)" }
+];
+
+function applyLuxuryBg(idx) {
+  const item = LUX_BACKGROUNDS[idx] || LUX_BACKGROUNDS[0];
+  document.body.style.backgroundImage = item.css;
+}
+
+
+const ROLES_64 = [
+  "Я сам(а)", "Моя Душа", "Моё Истинное место",
+  "Взрослая часть", "Внутренняя женщина", "Внутренний мужчина", "Запрос", "Препятствие",
+  "Мама", "Папа", "Бабушка по маме", "Дедушка по маме",
+  "Бабушка по папе", "Дедушка по папе", "Прабабушка по маме", "Прадедушка по маме",
+  "Прабабушка по папе", "Прадедушка по папе", "Хранитель Рода", "Исключённый предок",
+  "Старший брат", "Младший брат", "Старшая сестра", "Младшая сестра",
+  "Нерождённый брат/сестра", "Муж / Партнёр", "Жена / Партнёрша", "Бывший партнёр",
+  "Сын", "Дочь", "Нерождённый ребёнок", "Внутренний Ребёнок",
+  "Внутренний Родитель", "Внутренний Критик", "Тень", "Анима / Анимус",
+  "Высшее Я", "Тело / Симптом", "Болезнь", "Страх",
+  "Обида", "Вина", "Стыд", "Гнев",
+  "Деньги", "Изобилие", "Предназначение", "Талант",
+  "Работа / Проект", "Клиенты", "Успех", "Свобода",
+  "Любовь", "Доверие", "Границы", "Выбор",
+  "Прошлое", "Будущее", "Настоящее", "Судьба",
+  "Смерть / Завершение", "Жизнь", "Чужое место", "Чужая ноша",
+  "Начальник / Власть", "Друг / Союзник", "Соперник", "Учитель / Наставник",
+  "Свой собственный вариант..."
+];
+
+const CORE_SYSTEM_MAP = {
+  "Мама": {
+    masterCode: "Мама / Пролин",
+    masterHint: "Линия матери, принятие жизни, базовое питание и опора на женский род.",
+    clientTitle: "Земля и Материнский поток",
+    clientHint: "Чувство базовой безопасности, право принимать заботу и тепло жизни."
+  },
+  "Папа": {
+    masterCode: "Папа / Валин",
+    masterHint: "Линия отца, вектор движения в мир, границы, защита и право на успех.",
+    clientTitle: "Вектор и Отцовская опора",
+    clientHint: "Уверенность в шагах, здоровые границы и смелость проявляться в мире."
+  },
+  "Внутренний Ребёнок": {
+    masterCode: "Ребёнок / Треонин — Аланин",
+    masterHint: "Первичная жизненная искренность, спонтанность, чувства и право хотеть.",
+    clientTitle: "Живой родник и Искренность",
+    clientHint: "Лёгкость, радость, творческий импульс и контакт со своими истинными желаниями."
+  },
+  "Взрослая часть": {
+    masterCode: "Взрослая часть / Зрелость",
+    masterHint: "Способность опираться на себя, видеть реальность без иллюзий и принимать решения.",
+    clientTitle: "Внутренний Штурвал",
+    clientHint: "Ясность взгляда, спокойная устойчивость и способность бережно выбирать свой путь."
+  },
+  "Внутренняя женщина": {
+    masterCode: "Внутренняя женщина / Эстроген-поток",
+    masterHint: "Принятие, текучесть, чувственность, способность вмещать и творить.",
+    clientTitle: "Вода и Творческая текучесть",
+    clientHint: "Мягкость, интуиция, доверие потоку жизни и внутренняя гармония."
+  },
+  "Внутренний мужчина": {
+    masterCode: "Внутренний мужчина / Действие",
+    masterHint: "Структура, фокус, защита, реализация замыслов во внешнем мире.",
+    clientTitle: "Огонь и Ясное действие",
+    clientHint: "Собранность, внутренняя защита и умение доводить задуманное до результата."
+  },
+  "Запрос": {
+    masterCode: "Запрос / Цель поля",
+    masterHint: "То, куда направлено внимание души и системы прямо сейчас.",
+    clientTitle: "Маяк намерения",
+    clientHint: "Главный фокус вашей души, куда прямо сейчас направляется энергия перемен."
+  },
+  "Препятствие": {
+    masterCode: "Препятствие / Блок или защита",
+    masterHint: "Скрытая лояльность или барьер, удерживающий систему от перемен.",
+    clientTitle: "Тихий страж порога",
+    clientHint: "Место, где система бережёт вас от спешки и просит немного внимания перед шагом вперёд."
+  }
+};
+
+const SHAPES_10 = [
+  { id: "circle",   name: "Круг" },
+  { id: "square",   name: "Квадрат" },
+  { id: "triangle", name: "Треугольник" },
+  { id: "diamond",  name: "Ромб" },
+  { id: "star",     name: "Звезда" },
+  { id: "heart",    name: "Сердце" },
+  { id: "spiral",   name: "Спираль" },
+  { id: "cross",    name: "Крест" },
+  { id: "crescent", name: "Полумесяц" },
+  { id: "hexagon",  name: "Шестигранник" }
+];
+
+function getShapeSvg(shapeId, color, size) {
+  const s = size || 22;
+  const c = color || "#9b4dca";
+  const svgs = {
+    circle:   `<circle cx="12" cy="12" r="9" fill="${c}" fill-opacity="0.22" stroke="${c}" stroke-width="2"/>`,
+    square:   `<rect x="4" y="4" width="16" height="16" rx="2" fill="${c}" fill-opacity="0.22" stroke="${c}" stroke-width="2"/>`,
+    triangle: `<polygon points="12,3 21,20 3,20" fill="${c}" fill-opacity="0.22" stroke="${c}" stroke-width="2"/>`,
+    diamond:  `<polygon points="12,2 21,12 12,22 3,12" fill="${c}" fill-opacity="0.22" stroke="${c}" stroke-width="2"/>`,
+    star:     `<polygon points="12,2 15,9 22,9 16,14 18,21 12,17 6,21 8,14 2,9 9,9" fill="${c}" fill-opacity="0.22" stroke="${c}" stroke-width="1.8"/>`,
+    heart:    `<path d="M12 21 C12 21 3 14.5 3 8.5 C3 5.5 5.5 3.5 8 3.5 C9.8 3.5 11.2 4.5 12 6 C12.8 4.5 14.2 3.5 16 3.5 C18.5 3.5 21 5.5 21 8.5 C21 14.5 12 21 12 21 Z" fill="${c}" fill-opacity="0.25" stroke="${c}" stroke-width="1.8"/>`,
+    spiral:   `<path d="M12 12 C12 10.5 13.5 10.5 14 12 C14.5 14 12 15.5 10 14.5 C7.5 13 7.5 9.5 10 7.5 C13.5 5 18 7.5 18.5 11.5 C19 16.5 14.5 20 9.5 19.5" fill="none" stroke="${c}" stroke-width="2" stroke-linecap="round"/>`,
+    cross:    `<path d="M12 3 V21 M3 12 H21" stroke="${c}" stroke-width="2.6" stroke-linecap="round"/>`,
+    crescent: `<path d="M15 3 A9 9 0 1 0 20 17 A7 7 0 1 1 15 3 Z" fill="${c}" fill-opacity="0.25" stroke="${c}" stroke-width="1.8"/>`,
+    hexagon:  `<polygon points="12,2 20,7 20,17 12,22 4,17 4,7" fill="${c}" fill-opacity="0.22" stroke="${c}" stroke-width="2"/>`
+  };
+  return `<svg width="${s}" height="${s}" viewBox="0 0 24 24" style="display:block;margin:0 auto;">${svgs[shapeId] || svgs.circle}</svg>`;
+}
+
+const ZONES_64 = [
+  "1. Творческий исток","2. Восприимчивость","3. Рождение порядка","4. Юная мудрость",
+  "5. Естественный ритм","6. Разрешение конфликта","7. Вектор лидерства","8. Единство вклада",
+  "9. Фокус на малом","10. Путь самобытности","11. Гармония идей","12. Осторожность слова",
+  "13. Братство душ","14. Владение ресурсом","15. Скромность силы","16. Вдохновение мастерства",
+  "17. Следование потоку","18. Исцеление старого","19. Чувствительность границ","20. Присутствие сейчас",
+  "21. Сила воли","22. Благодать формы","23. Отпускание лишнего","24. Возвращение к свету",
+  "25. Невинность духа","26. Искусство намерения","27. Питание жизни","28. Смысл преодоления",
+  "29. Глубина погружения","30. Огонь страсти","31. Влияние сердца","32. Верность пути",
+  "33. Уединение и память","34. Мощь действия","35. Прогресс перемен","36. Свет сквозь кризис",
+  "37. Тепло семьи","38. Стойкость духа","39. Преодоление барьера","40. Освобождение от ноши",
+  "41. Сжатие перед взлётом","42. Расширение потока","43. Прорыв озарения","44. Встреча паттернов",
+  "45. Собрание ресурсов","46. Восхождение тела","47. Осмысление опыта","48. Источник глубины",
+  "49. Революция чувств","50. Хранитель ценностей","51. Пробуждение духа","52. Покой горы",
+  "53. Новое начинание","54. Амбиция и рост","55. Изобилие духа","56. Странник историй",
+  "57. Ясность интуиции","58. Радость жизни","59. Растворение барьеров","60. Принятие рамок",
+  "61. Внутренняя истина","62. Точность деталей","63. Завершение цикла","64. Переход в новое"
+];
+
+let STATE = {
+  started: false,
+  clientName: "",
+  clientAvatar: "👑 Королева",
+  gender: "female",
+  category: "Здоровье",
+  target: "Для себя",
+  intentAction: "Я намерен(а) сделать...",
+  intentGoal: "чтобы разобраться",
+  issue: "",
+  maxSteps: 6,
+  formats: ["Индивидуальная терапия"],
+  trueSeat: 1,
+  seatFound: false,
+  selectedCell: null,
+  activeRole: "Я сам(а)",
+  activeShape: "circle",
+  activeColor: "#9b4dca",
+  activeTraffic: "neutral",
+  activeRecog: "Своё",
+  placed: {},
+  stepsLog: [],
+  finished: false
+};
+
+function getUsageCount() {
+  try { return parseInt(localStorage.getItem("queen_alchemy_pro_uses") || "0", 10); }
+  catch(e) { return 0; }
+}
+function setUsageCount(n) {
+  try { localStorage.setItem("queen_alchemy_pro_uses", String(n)); } catch(e) {}
+}
+
+function renderWorkspace() {
+  const area = document.getElementById("dynamicArea");
+  if (!STATE.started) { area.innerHTML = ""; return; }
+
+  const stepsDone = STATE.stepsLog.length;
+  const stepsLeft = Math.max(0, STATE.maxSteps - stepsDone);
+  const sel = STATE.selectedCell;
+  const selItem = sel ? STATE.placed[sel] : null;
+  const zoneText = sel ? ZONES_64[sel - 1] : "Нажмите на любую клетку поля 8×8, чтобы почувствовать её энергию";
+
+  let gridHtml = "";
+  for (let i = 1; i <= 64; i++) {
+    const r = Math.floor((i - 1) / 8);
+    const c = (i - 1) % 8;
+    const isDark = (r + c) % 2 === 1;
+    const item = STATE.placed[i];
+    const isSel = (sel === i);
+    const isSameZone = sel && !isSel && (Math.floor((sel - 1) / 8) === r || ((sel - 1) % 8) === c);
+    const isFound = STATE.seatFound && i === STATE.trueSeat;
+
+    let cls = "cell";
+    if (isDark) cls += " master-dark";
+    if (isSameZone) cls += " zone-highlight";
+    if (isSel) cls += " selected-cell";
+    if (isFound) cls += " found-seat";
+
+    let inner = `<span class="cell-num">${i}</span>`;
+    if (item) {
+      inner += getShapeSvg(item.shape, item.color, 22);
+      inner += `<span class="cell-tag">${item.role.slice(0, 6)}</span>`;
+    }
+    gridHtml += `<div class="${cls}" onclick="selectCell(${i})">${inner}</div>`;
+  }
+
+  let rolesHtml = ROLES_64.map(role => {
+    const act = STATE.activeRole === role ? "active" : "";
+    return `<button type="button" class="role-tag ${act}" onclick="pickRole('${role.replace(/'/g, "\\'")}')">${role}</button>`;
+  }).join("");
+
+  let shapesHtml = SHAPES_10.map(sh => {
+    const act = STATE.activeShape === sh.id ? "active" : "";
+    return `<button type="button" class="cat-btn ${act}" onclick="pickShape('${sh.id}')">${sh.name}</button>`;
+  }).join("");
+
+  let checkHtml = "";
+  if (sel && selItem) {
+    checkHtml = `
+      <div class="phrase-box" style="border-left-color:#d97706; background:#fffbeb;">
+        <strong>Проверка места (Клетка №${sel}):</strong> здесь стоит <b>«${selItem.role}»</b> (${selItem.recog}).<br>
+        Почувствуйте телом: <em>оставить фигуру на этом месте или поменять место/роль?</em>
+        <div style="display:grid; grid-template-columns:1fr 1fr; gap:8px; margin-top:8px;">
+          <button type="button" class="season-btn active" onclick="confirmStay(${sel})">✅ Оставить здесь</button>
+          <button type="button" class="season-btn" onclick="removeFigure(${sel})">🔄 Убрать / Переставить</button>
+        </div>
+      </div>`;
+  }
+
+  area.innerHTML = `
+    <section class="card" id="controlsCard">
+      <div class="step-title">Шаг 3. Поле 8×8 • Шагов: ${stepsDone} из ${STATE.maxSteps} (осталось: ${stepsLeft})</div>
+      <div class="phrase-box">
+        <strong>Активная зона поля:</strong> ${zoneText}
+        ${!STATE.seatFound && sel ? `<div style="margin-top:6px;"><button type="button" class="season-btn" onclick="checkTrueSeat(${sel})">🧭 Проверить: это моё Истинное место?</button></div>` : ""}
+        ${STATE.seatFound ? `<div style="margin-top:4px; color:#15803d; font-weight:700;">✨ Истинное место найдено в клетке №${STATE.trueSeat}!</div>` : ""}
+      </div>
+
+      <div class="board-wrap"><div class="field-grid">${gridHtml}</div></div>
+      ${checkHtml}
+
+      <div style="margin-top:12px;">
+        <label>1. Выберите роль фигуры:</label>
+        <div class="tags-wrap">${rolesHtml}</div>
+
+        <label>2. Выберите геометрическую форму и цвет:</label>
+        <div class="cat-grid">${shapesHtml}</div>
+        <div style="display:flex; gap:8px; align-items:center; margin-bottom:10px;">
+          <span style="font-size:0.84rem; font-weight:600;">Цвет фигуры:</span>
+          <input type="color" value="${STATE.activeColor}" onchange="STATE.activeColor=this.value" style="width:54px; height:36px; padding:2px;">
+        </div>
+
+        <label>3. Телесный отклик (Светофор чувств):</label>
+        <div class="traffic-grid">
+          <button type="button" class="traffic-btn t-like ${STATE.activeTraffic==='like'?'active':''}" onclick="pickTraffic('like')">🟢 Нравится / Тепло</button>
+          <button type="button" class="traffic-btn t-neutral ${STATE.activeTraffic==='neutral'?'active':''}" onclick="pickTraffic('neutral')">🟡 Спокойно</button>
+          <button type="button" class="traffic-btn t-dislike ${STATE.activeTraffic==='dislike'?'active':''}" onclick="pickTraffic('dislike')">🔴 Тяжело</button>
+        </div>
+
+        <label>4. Чьё это состояние?</label>
+        <div class="recog-grid">
+          <button type="button" class="recog-btn ${STATE.activeRecog==='Своё'?'active':''}" onclick="pickRecog('Своё')">💎 Своё</button>
+          <button type="button" class="recog-btn ${STATE.activeRecog==='Чужое'?'active':''}" onclick="pickRecog('Чужое')">🎒 Чужое</button>
+          <button type="button" class="recog-btn ${STATE.activeRecog==='Смешанное'?'active':''}" onclick="pickRecog('Смешанное')">🌀 Смешанное</button>
+        </div>
+
+        <button type="button" class="btn-main" onclick="placeFigureOnSelected()">✨ Поставить фигуру в клетку ${sel ? '№'+sel : ''}</button>
+        ${stepsDone > 0 ? `<button type="button" class="btn-outline" style="margin-top:8px;" onclick="finishSession()">📜 Завершить расстановку и открыть Итоги</button>` : ""}
+      </div>
+    </section>
+    <div id="summaryArea"></div>
+  `;
+  if (STATE.finished) renderSummary();
+}
+
+function selectCell(num) { STATE.selectedCell = num; renderWorkspace(); }
+function pickRole(role) {
+  if (role === "Свой собственный вариант...") {
+    const custom = prompt("Введите название вашей роли или фигуры:");
+    if (custom && custom.trim()) STATE.activeRole = custom.trim();
+  } else {
+    STATE.activeRole = role;
+  }
+  renderWorkspace();
+}
+function pickShape(sh) { STATE.activeShape = sh; renderWorkspace(); }
+function pickTraffic(tr) { STATE.activeTraffic = tr; renderWorkspace(); }
+function pickRecog(rc) { STATE.activeRecog = rc; renderWorkspace(); }
+
+function checkTrueSeat(num) {
+  if (num === STATE.trueSeat) {
+    STATE.seatFound = true;
+    alert("✨ Отклик поля! Вы точно почувствовали своё Истинное место в клетке №" + num + ".");
+  } else {
+    const diff = Math.abs(num - STATE.trueSeat);
+    alert("Клетка №" + num + " («" + ZONES_64[num - 1] + "»): " + (diff <= 8 ? "Очень тепло! Вы совсем рядом." : "Поле зовёт поискать в другом секторе."));
+  }
+  renderWorkspace();
+}
+
+function confirmStay(num) {
+  STATE.stepsLog.push("Клетка №" + num + ": фигура «" + STATE.placed[num].role + "» подтверждена на месте.");
+  alert("✅ Фигура оставлена на своём месте.");
+  renderWorkspace();
+}
+
+function removeFigure(num) {
+  const old = STATE.placed[num];
+  if (old) {
+    STATE.stepsLog.push("Клетка №" + num + ": фигура «" + old.role + "» снята для перестановки.");
+    delete STATE.placed[num];
+  }
+  renderWorkspace();
+}
+
+function placeFigureOnSelected() {
+  if (!STATE.selectedCell) { alert("Сначала выберите клетку на поле 8×8."); return; }
+  if (STATE.stepsLog.length >= STATE.maxSteps) {
+    alert("Достигнут лимит шагов (" + STATE.maxSteps + "). Нажмите «Завершить расстановку и открыть Итоги».");
+    return;
+  }
+  const cell = STATE.selectedCell;
+  const shObj = SHAPES_10.find(s => s.id === STATE.activeShape) || SHAPES_10[0];
+  STATE.placed[cell] = {
+    role: STATE.activeRole,
+    shape: STATE.activeShape,
+    shapeName: shObj.name,
+    color: STATE.activeColor,
+    traffic: STATE.activeTraffic,
+    recog: STATE.activeRecog
+  };
+  STATE.stepsLog.push(`Шаг ${STATE.stepsLog.length + 1}: Клетка №${cell} — «${STATE.activeRole}»`);
+  if (STATE.stepsLog.length >= STATE.maxSteps) {
+    STATE.finished = true;
+    alert("🌟 Все шаги выполнены! Ниже открыт итоговый протокол расстановки.");
+  }
+  renderWorkspace();
+}
+
+function finishSession() {
+  STATE.finished = true;
+  renderWorkspace();
+  setTimeout(() => {
+    const el = document.getElementById("summaryArea");
+    if (el) el.scrollIntoView({ behavior: "smooth" });
+  }, 100);
+}
+
+
+function buildCoreDuplicatesHtml() {
+  const counts = {};
+  Object.values(STATE.placed).forEach(item => {
+    counts[item.role] = (counts[item.role] || 0) + 1;
+  });
+  let lines = [];
+  Object.keys(CORE_SYSTEM_MAP).forEach(role => {
+    if (counts[role]) {
+      const info = CORE_SYSTEM_MAP[role];
+      if (CFG.masterMode) {
+        const dupNote = counts[role] > 1
+          ? `<strong style="color:#b45309;"> (поставлена ${counts[role]} раз(а) — фокус дублирования!)</strong>`
+          : "";
+        lines.push(`<li><b>${info.masterCode}</b>${dupNote}: ${info.masterHint}</li>`);
+      } else {
+        const clientDup = counts[role] > 1
+          ? ` <em>(особый акцент в вашем пространстве)</em>`
+          : "";
+        lines.push(`<li><b>${info.clientTitle}</b>${clientDup}: ${info.clientHint}</li>`);
+      }
+    }
+  });
+  if (!lines.length) {
+    return `<p style="font-size:0.88rem; color:var(--muted);">Поле открыто для свободного исследования образов и геометрических форм.</p>`;
+  }
+  return `<ul style="padding-left:18px; font-size:0.88rem; margin-top:6px;">${lines.join("")}</ul>`;
+}
+
+function renderSummary() {
+  const box = document.getElementById("summaryArea");
+  if (!box) return;
+
+  const placedKeys = Object.keys(STATE.placed);
+  let figuresList = placedKeys.map(k => {
+    const it = STATE.placed[k];
+    const trIcon = it.traffic === "like" ? "🟢" : (it.traffic === "dislike" ? "🔴" : "🟡");
+    return `<li><b>Клетка №${k}</b> (${ZONES_64[k - 1]}): <b>${it.role}</b> — форма «${it.shapeName}», отклик ${trIcon}, статус: <b>${it.recog}</b></li>`;
+  }).join("");
+
+  const avatarSrc = CFG.avatarData || DEFAULT_AVATAR;
+  const blockTitle = CFG.masterMode
+    ? "🧬 Резонанс базовых фигур и аминокислот (анализ Мастера):"
+    : "🌿 Гармония внутренних опор и образов:";
+
+  box.innerHTML = `
+    <section class="card" id="resultReportCard">
+      <div class="step-title">📜 Итоговый протокол расстановки</div>
+      <p style="font-size:0.9rem; margin-bottom:6px;"><b>Участник:</b> ${STATE.clientAvatar} ${STATE.clientName || "Путник"} (${STATE.gender === "female" ? "Женщина" : "Мужчина"}) • <b>Тема:</b> ${STATE.category}</p>
+      <p style="font-size:0.9rem; margin-bottom:6px;"><b>Намерение:</b> ${STATE.intentAction} ${STATE.intentGoal} — <em>«${STATE.issue || "Запрос в поле"}»</em></p>
+      <p style="font-size:0.9rem; margin-bottom:10px;"><b>Истинное место:</b> ${STATE.seatFound ? "Найдено в клетке №" + STATE.trueSeat : "Клетка №" + STATE.trueSeat + " (точка опоры поля)"}</p>
+      <div class="phrase-box">
+        <strong>${blockTitle}</strong>
+        ${buildCoreDuplicatesHtml()}
+      </div>
+      <div style="margin:10px 0;">
+        <strong>Расположение фигур на поле:</strong>
+        <ul style="padding-left:18px; font-size:0.88rem; margin-top:6px;">${figuresList || "<li>Фигуры не выставлены</li>"}</ul>
+      </div>
+      <button type="button" class="btn-outline no-print" onclick="window.print()">🖨 Сохранить протокол в PDF / Распечатать</button>
+    </section>
+
+    <section class="card" id="specialistCard">
+      <img src="${avatarSrc}" alt="Специалист" class="spec-avatar">
+      <div style="text-align:center;">
+        <div class="step-title" style="margin-bottom:2px;">${CFG.specName}</div>
+        <div style="font-size:0.86rem; color:var(--accent); font-weight:700; margin-bottom:8px;">${CFG.specTitle}</div>
+        <p style="font-size:0.88rem; color:var(--text); margin-bottom:10px;">${CFG.specAbout}</p>
+      </div>
+      <div class="phrase-box" style="font-size:0.86rem;">
+        <div>✨ ${CFG.specService1}</div>
+        <div style="margin-top:4px;">🌟 ${CFG.specService2}</div>
+        <div style="margin-top:8px; font-weight:700;">Контакты для записи (${STATE.formats.join(", ")}):</div>
+        <div>📞 ${CFG.specPhone} • 💬 ${CFG.specTg} • 🌐 ${CFG.specWeb}</div>
+      </div>
+    </section>
+  `;
+}
+
+function renderMasterPanel() {
+  const area = document.getElementById("masterAlwaysArea");
+  if (!area) return;
+  if (!CFG.masterMode) {
+    area.innerHTML = "";
+    return;
+  }
+  const bgBtns = LUX_BACKGROUNDS.map((b, idx) =>
+    `<button type="button" class="bg-btn ${CFG.bgIndex===idx?'selected':''}" style="background:${b.css==='none'?'#fff':b.css}" onclick="setMasterBg(${idx})">${b.name}</button>`
+  ).join("");
+
+  area.innerHTML = `
+    <section class="card no-print" id="masterSection" style="border:2px dashed var(--accent);">
+      <div class="step-title">👑 Мастер-панель специалиста (настройка и выпуск версий)</div>
+      <div class="field-group"><label>Имя и фамилия проводника:</label><input type="text" id="mSpecName" value="${CFG.specName}"></div>
+      <div class="field-group"><label>Специализация / регалии:</label><input type="text" id="mSpecTitle" value="${CFG.specTitle}"></div>
+      <div class="field-group"><label>О себе и методе:</label><textarea id="mSpecAbout" rows="2">${CFG.specAbout}</textarea></div>
+      <div class="field-group"><label>Телефон / Telegram / Сайт:</label>
+        <input type="text" id="mSpecPhone" value="${CFG.specPhone}" style="margin-bottom:6px;">
+        <input type="text" id="mSpecTg" value="${CFG.specTg}" style="margin-bottom:6px;">
+        <input type="text" id="mSpecWeb" value="${CFG.specWeb}">
+      </div>
+      <div class="field-group"><label>Услуга 1 (диагностика):</label><input type="text" id="mSpecSrv1" value="${CFG.specService1}"></div>
+      <div class="field-group"><label>Услуга 2 (сопровождение):</label><input type="text" id="mSpecSrv2" value="${CFG.specService2}"></div>
+      <div class="field-group">
+        <label>Тариф для коммерческой продажи покупателю:</label>
+        <select id="mTariffSel">
+          <option value="10" ${CFG.maxUses===10?'selected':''}>Пакет «Практик» (10 расстановок)</option>
+          <option value="999" ${CFG.maxUses===999?'selected':''}>Безлимит «Мастер Поля»</option>
+        </select>
+      </div>
+      <div class="field-group"><label>Фото специалиста (загрузить с устройства):</label><input type="file" accept="image/*" onchange="uploadSpecAvatar(event)"></div>
+      <div class="field-group"><label>Фоновое оформление:</label><div class="bg-grid">${bgBtns}</div></div>
+
+      <button type="button" class="btn-main" onclick="saveMasterSettings()">💾 Сохранить мои настройки в оригинале</button>
+      <button type="button" class="btn-outline" style="margin-top:8px;" onclick="exportCommercialHtml()">💎 Скачать коммерческий файл для покупателя (10 / Безлимит)</button>
+      <button type="button" class="btn-outline" style="border-color:#16a34a; color:#15803d;" onclick="exportGiftChatHtml()">🎁 Скачать подарок для чата (1 расстановка с моими контактами)</button>
+      <button type="button" class="btn-outline" style="border-color:#d97706; color:#b45309;" onclick="exportPartnerGiftHtml()">🌟 Бонусный подарок особому человеку (с его контактами)</button>
+    </section>
+  `;
+}
+
+function setMasterBg(idx) {
+  CFG.bgIndex = idx;
+  applyLuxuryBg(idx);
+  renderMasterPanel();
+}
+
+function uploadSpecAvatar(ev) {
+  const file = ev.target.files && ev.target.files[0];
+  if (!file) return;
+  const reader = new FileReader();
+  reader.onload = function(e) {
+    CFG.avatarData = e.target.result;
+    renderMasterPanel();
+    if (STATE.finished) renderSummary();
+  };
+  reader.readAsDataURL(file);
+}
+
+function saveMasterSettings() {
+  const nameEl = document.getElementById("mSpecName");
+  if (!nameEl) return;
+  CFG.specName = nameEl.value.trim() || CFG.specName;
+  CFG.specTitle = document.getElementById("mSpecTitle").value.trim() || CFG.specTitle;
+  CFG.specAbout = document.getElementById("mSpecAbout").value.trim() || CFG.specAbout;
+  CFG.specPhone = document.getElementById("mSpecPhone").value.trim() || CFG.specPhone;
+  CFG.specTg = document.getElementById("mSpecTg").value.trim() || CFG.specTg;
+  CFG.specWeb = document.getElementById("mSpecWeb").value.trim() || CFG.specWeb;
+  CFG.specService1 = document.getElementById("mSpecSrv1").value.trim() || CFG.specService1;
+  CFG.specService2 = document.getElementById("mSpecSrv2").value.trim() || CFG.specService2;
+  const lim = parseInt(document.getElementById("mTariffSel").value, 10);
+  CFG.maxUses = lim;
+  CFG.tariffName = lim === 10 ? "Пакет «Практик» (10 расстановок)" : "Безлимит «Мастер Поля»";
+  try { localStorage.setItem("queen_alchemy_pro_cfg", JSON.stringify(CFG)); } catch(e) {}
+  updateHeaderInfo();
+  if (STATE.finished) renderSummary();
+  alert("✅ Настройки сохранены в вашем оригинале!");
+}
+
+function buildCleanClientDownload(targetCfg, fileName, doneMsg) {
+  const dyn = document.getElementById("dynamicArea");
+  const mst = document.getElementById("masterAlwaysArea");
+  const savedDyn = dyn ? dyn.innerHTML : "";
+  const savedMst = mst ? mst.innerHTML : "";
+  if (dyn) dyn.innerHTML = "";
+  if (mst) mst.innerHTML = "";
+
+  const cfgScript = `<script>window.FORCED_CLIENT_CFG = ${JSON.stringify(targetCfg)};<\/script>`;
+  let fullHtml = "<!DOCTYPE html>\n" + document.documentElement.outerHTML;
+  fullHtml = fullHtml.replace("</head>", cfgScript + "\n</head>");
+
+  if (dyn) dyn.innerHTML = savedDyn;
+  if (mst) mst.innerHTML = savedMst;
+
+  const blob = new Blob([fullHtml], { type: "text/html;charset=utf-8" });
+  const a = document.createElement("a");
+  a.href = URL.createObjectURL(blob);
+  a.download = fileName;
+  a.click();
+  alert(doneMsg);
+}
+
+function exportCommercialHtml() {
+  saveMasterSettings();
+  const commCfg = Object.assign({}, CFG, { masterMode: false });
+  buildCleanClientDownload(
+    commCfg,
+    "prostranstvo_figur_" + commCfg.maxUses + ".html",
+    "💎 Коммерческий файл для покупателя (" + commCfg.tariffName + ") скачан! Мастер-панель в нём полностью удалена."
+  );
+}
+
+function exportGiftChatHtml() {
+  saveMasterSettings();
+  const giftCfg = Object.assign({}, CFG, {
+    masterMode: false,
+    maxUses: 1,
+    tariffName: "🎁 Подарок от проводника (1 самостоятельная расстановка)"
+  });
+  buildCleanClientDownload(
+    giftCfg,
+    "podarok_rasstanovka.html",
+    "🎁 Подарочный файл (1 расстановка с вашими контактами и фото) скачан!"
+  );
+}
+
+function exportPartnerGiftHtml() {
+  const pName = prompt("Введите имя и фамилию особого человека (проводника):", "");
+  if (!pName || !pName.trim()) return;
+  const pTitle = prompt("Специализация / статус (например: Психолог, Коуч):", "Проводник пространства") || "Проводник пространства";
+  const pPhone = prompt("Телефон или WhatsApp для записи:", "+7 (900) 000-00-00") || "";
+  const pTg = prompt("Telegram (например: @username):", "@") || "";
+  const pWeb = prompt("Сайт или соцсеть (если есть):", "") || "";
+  const pSrv1 = prompt("Услуга 1 (описание и цена):", "Индивидуальная расстановка по запросу") || "Индивидуальная расстановка по запросу";
+  const pUses = parseInt(prompt("Сколько расстановок подарить? (введите число, например 3 или 10):", "3") || "3", 10);
+
+  const partnerCfg = Object.assign({}, CFG, {
+    masterMode: false,
+    specName: pName.trim(),
+    specTitle: pTitle.trim(),
+    specAbout: "Персональное подарочное пространство внутренних фигур • Авторская система «Королева Алхимии».",
+    specPhone: pPhone.trim(),
+    specTg: pTg.trim(),
+    specWeb: pWeb.trim(),
+    specService1: pSrv1.trim(),
+    specService2: "Глубокое сопровождение и гармонизация системы",
+    avatarData: "",
+    maxUses: isNaN(pUses) ? 3 : pUses,
+    tariffName: "🌟 Именной подарок от Империи «Королева Алхимии» (" + (isNaN(pUses) ? 3 : pUses) + " расст.)"
+  });
+
+  buildCleanClientDownload(
+    partnerCfg,
+    "bonus_podarok_" + pName.trim().toLowerCase().replace(/\s+/g, "_") + ".html",
+    "🌟 Именной бонус для «" + pName.trim() + "» скачан! Ваши настройки в оригинале не изменились."
+  );
+}
+
+function updateHeaderInfo() {
+  document.getElementById("headerConductor").textContent = "Проводник поля: " + CFG.specName;
+  const pill = document.getElementById("headerTariffPill");
+  pill.style.display = "inline-block";
+  if (CFG.masterMode) {
+    pill.textContent = "Режим Мастера • Настройка и выпуск";
+  } else {
+    const left = Math.max(0, CFG.maxUses - getUsageCount());
+    pill.textContent = CFG.maxUses >= 999 ? CFG.tariffName : `${CFG.tariffName} • Осталось: ${left}`;
+  }
+}
+
+document.addEventListener("DOMContentLoaded", () => {
+  applySeason("holidays");
+  applyLuxuryBg(CFG.bgIndex || 0);
+  updateHeaderInfo();
+  renderMasterPanel();
+
+  const bindGroup = (sel, cb) => {
+    document.querySelectorAll(sel).forEach(btn => {
+      btn.addEventListener("click", () => {
+        document.querySelectorAll(sel).forEach(b => b.classList.remove("active"));
+        btn.classList.add("active");
+        cb(btn);
+      });
+    });
+  };
+  bindGroup("#seasonBar .season-btn", b => applySeason(b.dataset.season));
+  bindGroup("#clientAvatarBar .cat-btn", b => { STATE.clientAvatar = b.dataset.cavatar; });
+  bindGroup("#genderBar .season-btn", b => { STATE.gender = b.dataset.gender; });
+  bindGroup("#catBar .cat-btn", b => { STATE.category = b.dataset.cat; });
+  bindGroup("#targetBar .season-btn", b => { STATE.target = b.dataset.target; });
+  bindGroup("#limitBar .limit-btn", b => { STATE.maxSteps = parseInt(b.dataset.limit, 10); });
+
+  document.querySelectorAll("#formatBar .format-btn").forEach(btn => {
+    btn.addEventListener("click", () => {
+      btn.classList.toggle("active");
+      const activeFmts = Array.from(document.querySelectorAll("#formatBar .format-btn.active")).map(b => b.dataset.format);
+      STATE.formats = activeFmts.length ? activeFmts : ["Индивидуальная терапия"];
+    });
+  });
+
+  document.getElementById("startBtn").addEventListener("click", () => {
+    const used = getUsageCount();
+    if (!CFG.masterMode && used >= CFG.maxUses) {
+      alert("Лимит расстановок (" + CFG.tariffName + ") исчерпан. Свяжитесь со специалистом " + CFG.specName + ".");
+      return;
+    }
+    if (!CFG.masterMode) {
+      setUsageCount(used + 1);
+      updateHeaderInfo();
+    }
+    STATE.started = true;
+    STATE.finished = false;
+    STATE.placed = {};
+    STATE.stepsLog = [];
+    STATE.seatFound = false;
+    STATE.selectedCell = null;
+    STATE.clientName = document.getElementById("clientCustomName").value.trim();
+    STATE.intentAction = document.getElementById("intentAction").value;
+    STATE.intentGoal = document.getElementById("intentGoal").value;
+    STATE.issue = document.getElementById("clientIssue").value.trim();
+    STATE.trueSeat = Math.floor(Math.random() * 64) + 1;
+    renderWorkspace();
+    setTimeout(() => {
+      const el = document.getElementById("controlsCard");
+      if (el) el.scrollIntoView({ behavior: "smooth" });
+    }, 100);
+  });
+});
+</script>
+
+
+
+</body></html>
